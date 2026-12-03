@@ -1,7 +1,7 @@
 'use strict';
 
-const OFFICIAL = 'https://dean.pku.edu.cn/web/notice_details.php?id=771';
-const PERIODS = ['08:00','09:00','10:10','11:10','13:00','14:00','15:10','16:10','17:10','18:40','19:40','20:40'];
+const PERIODS = ['08:00','09:00','10:10','11:10','13:00','14:00','15:10','16:10','17:10','18:40','19:40','20:40',null,null,null];
+const STANDARD_PERIOD_COUNT = 12;
 const DAYS = '一二三四五六日';
 const WEEK_COUNT = 18;
 const COLORS = [
@@ -30,8 +30,8 @@ function parseWeeks(value) {
 }
 
 function parityFor(raw) {
-  if (/(?:单周|奇数周|\(单\)|^单$)/.test(raw)) return 1;
-  if (/(?:双周|偶数周|\(双\)|^双$)/.test(raw)) return 2;
+  if (/(?:单周|奇数周|\(单\)|单(?=\s|[,;、]|$))/.test(raw)) return 1;
+  if (/(?:双周|偶数周|\(双\)|双(?=\s|[,;、]|$))/.test(raw)) return 2;
   return 0;
 }
 
@@ -52,7 +52,7 @@ function readTimes(raw, weeksRaw) {
     const leadingWeeks = before.match(/(\d+(?:-\d+)?)周/);
     const trailingWeeks = text.match(/(\d+(?:-\d+)?)周/);
     const timeText = trailingWeeks ? text.replace(trailingWeeks[0], '') : text;
-    const match = timeText.match(/^\s*(?:\((?:单周?|双周?)\)\s*)?(?:第\s*)?(\d{1,2})(?:\s*[-,、]\s*(?:第\s*)?(\d{1,2}))?\s*(?:节|$|[\s(,;、])/);
+    const match = timeText.match(/^\s*(?:\((?:单周?|双周?)\)\s*)?\(?\s*(?:第\s*)?(\d{1,2})\s*(?:节\s*)?(?:[-,、]\s*(?:第\s*)?(\d{1,2})\s*(?:节\s*)?)?\)?(?=$|[\s单双(,;、])/);
     if (!match) {
       partial = true;
       continue;
@@ -91,20 +91,26 @@ function slotsOverlap(a,b) {
   return a.day === b.day && a.start <= b.end && b.start <= a.end;
 }
 
+function overlapFor(first, second, weeks) {
+  const overlaps = [];
+  for (const a of first.slots) for (const b of second.slots) {
+    if (!slotsOverlap(a,b) || !weeks.some(week => activeIn(a,week) && activeIn(b,week))) continue;
+    overlaps.push({
+      day:a.day,start:Math.max(a.start,b.start),end:Math.min(a.end,b.end),
+      possible:!a.weeks || !b.weeks
+    });
+  }
+  return overlaps;
+}
+
+const allWeeks = Array.from({length:WEEK_COUNT}, (_,index) => index + 1);
+
 function findConflicts(courses, week) {
-  const weeks = week ? [week] : Array.from({length:WEEK_COUNT}, (_,index) => index + 1);
+  const weeks = week ? [week] : allWeeks;
   const result = [];
   courses.forEach((first,index) => {
     for (const second of courses.slice(index + 1)) {
-      const overlaps = [];
-      for (const a of first.slots) for (const b of second.slots) {
-        if (!slotsOverlap(a,b)) continue;
-        const sharedWeeks = weeks.filter(w => activeIn(a,w) && activeIn(b,w));
-        if (sharedWeeks.length) overlaps.push({
-          day:a.day,start:Math.max(a.start,b.start),end:Math.min(a.end,b.end),
-          possible:!a.weeks || !b.weeks
-        });
-      }
+      const overlaps = overlapFor(first,second,weeks);
       if (overlaps.length) result.push({first,second,overlaps,possible:overlaps.every(slot => slot.possible)});
     }
   });
@@ -135,7 +141,19 @@ function makeCourse(raw) {
   const schedule = readTimes(row.times,row.weeks);
   row.slots = schedule.slots;
   row.partial = schedule.partial;
+  row.searchable = normalize([row.name,row.teacher,row.code,row.room,row.dept,row.category,row.note].join(' ')).toLowerCase();
   return row;
+}
+
+function portalCourses(rows) {
+  const occurrences = new Map();
+  return rows.map(([deptCode,dept,name,category,credits,section,teacher,weeks,times]) => {
+    const key = JSON.stringify([deptCode,name,category,section]);
+    const occurrence = (occurrences.get(key) ?? 0) + 1;
+    occurrences.set(key,occurrence);
+    const id = 'portal:' + key + ':' + occurrence;
+    return makeCourse({id,dept,name,category,credits,section,teacher,weeks,times,source:'portal'});
+  });
 }
 
 const ALIASES = {
@@ -238,7 +256,7 @@ function colorFor(id) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = {readTimes,parseWeeks,activeIn,findConflicts,readImport,makeCourse,importedId,notices};
+  module.exports = {readTimes,parseWeeks,activeIn,findConflicts,readImport,makeCourse,importedId,notices,portalCourses};
 }
 if (typeof document !== 'undefined') setupPlanner();
 
@@ -256,7 +274,9 @@ function setupPlanner() {
   catch { canSave = false; }
   const userRows = new Map((Array.isArray(saved.rows) ? saved.rows : []).filter(row => row && row.id).map(row => [row.id,makeCourse(row)]));
   const selected = new Set(Array.isArray(saved.selected) ? saved.selected : []);
-  const table = new Map(notices.map(row => [row.id,makeCourse(row)]));
+  const portal = portalCourses(globalThis.PKU_COURSES ?? []);
+  const source = globalThis.PKU_COURSE_SOURCE;
+  const table = new Map([...portal,...notices.filter(row => selected.has(row.id)).map(makeCourse)].map(row => [row.id,row]));
 
   function allCourses() {
     return [...new Map([...table,...userRows]).values()];
@@ -270,6 +290,7 @@ function setupPlanner() {
   let toastTimer;
   let selectedWeek = 0;
   const gridDays = [];
+  const axisItems = [];
 
   function toast(message) {
     clearTimeout(toastTimer);
@@ -292,7 +313,8 @@ function setupPlanner() {
     const axis = create('div','axis');
     PERIODS.forEach((time,index) => {
       const item = create('div','axis-item');
-      item.append(create('span','',index + 1),create('small','',time));
+      item.append(create('span','',index + 1),create('small','',time ?? '时刻待核对'));
+      axisItems.push(item);
       axis.append(item);
     });
     $('grid').append(axis);
@@ -315,12 +337,15 @@ function setupPlanner() {
 
   function refreshSources() {
     const count = [...userRows.values()].filter(row => row.source === 'import').length;
-    const label = create('a','','教务部排课通知');
-    label.href = OFFICIAL;
+    const label = create('a','','北大校内门户');
+    label.href = source?.url ?? 'https://portal.pku.edu.cn/publicQuery/#/courseSchedule';
     label.target = '_blank';
     label.rel = 'noopener';
-    $('source-note').replaceChildren(label,document.createTextNode(' · ' + notices.length +
-      ' 项公布时段' + (count ? ' · ' + count + ' 个导入条目' : ' · 完整班次待导入')));
+    const sourceDate = source?.asOf?.replaceAll('-','.');
+    const subtitle = sourceDate ? ' · ' + sourceDate + ' 快照' : ' · 课程库载入失败';
+    $('source-note').replaceChildren(label,document.createTextNode(subtitle + (count ? ' · 本机另导入 ' + count + ' 条' : '')));
+    $('source-total').textContent = portal.length.toLocaleString('zh-CN');
+    $('source-depts').textContent = source?.departmentCount ?? '—';
   }
 
   function timeLabel(slot) {
@@ -333,14 +358,21 @@ function setupPlanner() {
     const courses = allCourses();
     const dept = $('dept').value;
     const category = $('category').value;
+    const day = Number($('day-filter').value);
+    const outsideConflict = $('free-filter').checked;
+    const picked = courses.filter(row => selected.has(row.id));
     const query = normalize($('search').value).toLowerCase().split(/\s+/).filter(Boolean);
     const matches = courses.filter(row => {
       if (mode === 'picked' && !selected.has(row.id)) return false;
       if ((dept && row.dept !== dept) || (category && row.category !== category)) return false;
-      const searchable = normalize([row.name,row.teacher,row.code,row.room,row.dept,row.note].join(' ')).toLowerCase();
-      return query.every(word => searchable.includes(word));
+      if (day && !row.slots.some(slot => slot.day === day)) return false;
+      if (outsideConflict && !selected.has(row.id) && picked.some(item => overlapFor(row,item,allWeeks).length)) return false;
+      return query.every(word => row.searchable.includes(word));
     });
-    $('catalog-count').textContent = matches.length + ' 项';
+    for (const button of document.querySelectorAll('[data-department]')) {
+      button.setAttribute('aria-pressed',String(dept === button.dataset.department));
+    }
+    $('catalog-count').textContent = matches.length.toLocaleString('zh-CN') + ' 个班次';
     $('picked-count').textContent = selected.size;
     $('all-tab').setAttribute('aria-pressed',mode === 'all');
     $('picked-tab').setAttribute('aria-pressed',mode === 'picked');
@@ -358,17 +390,20 @@ function setupPlanner() {
       title.type = 'button';
       title.addEventListener('click',() => openDetails(row));
       heading.append(title);
-      if (row.source !== 'import') heading.append(create('span','tag',row.source === 'notice' ? '排课通知' : '手动'));
+      if (row.source === 'manual' || row.source === 'notice') heading.append(create('span','tag',row.source === 'notice' ? '排课通知' : '手动'));
       article.append(heading);
       const meta = [row.dept,row.teacher,row.credits === null ? '' : row.credits + ' 学分',row.code].filter(Boolean).join(' · ');
       if (meta) article.append(create('p','',meta));
       const times = row.slots.map(timeLabel).join(' · ');
-      article.append(create('p','course-time',times || (row.times ? '时段待核对' : '时间待定')));
+      const timeText = times || (row.partial ? '时段待核对' : '时间待定');
+      article.append(create('p','course-time' + (times ? '' : ' unresolved'),timeText));
+      if (row.category && row.source === 'portal') article.append(create('p','course-category',row.category));
       if (row.note && row.source === 'notice') article.append(create('p','',row.note));
       const added = selected.has(row.id);
       const button = create('button','btn add' + (added ? ' active' : ''),added ? '移除' : '加入');
       button.type = 'button';
       button.setAttribute('aria-label',(added ? '移除' : '加入') + row.name + (row.section ? ' ' + row.section + ' 班' : ''));
+      button.dataset.course = row.id;
       button.addEventListener('click',() => toggleCourse(row));
       article.append(button);
       fragment.append(article);
@@ -422,6 +457,9 @@ function setupPlanner() {
   function renderBoard() {
     const picked = allCourses().filter(row => selected.has(row.id));
     const slots = picked.flatMap(row => row.slots.filter(slot => !selectedWeek || activeIn(slot,selectedWeek)).map(slot => ({row,slot})));
+    const periodCount = Math.max(STANDARD_PERIOD_COUNT,...slots.map(item => item.slot.end));
+    $('grid').style.setProperty('--period-count',periodCount);
+    axisItems.forEach((item,index) => { item.hidden = index >= periodCount; });
     const conflicts = findConflicts(picked,selectedWeek);
     const ids = new Set(conflicts.flatMap(item => [item.first.id,item.second.id]));
     gridDays.forEach((column,index) => scheduleColumn(column,slots.filter(item => item.slot.day === index + 1),ids));
@@ -467,8 +505,7 @@ function setupPlanner() {
     else selected.delete(row.id);
     save();
     render();
-    const restored = [...$('course-list').querySelectorAll('button.add')].find(button =>
-      button.getAttribute('aria-label') === (adding ? '移除' : '加入') + row.name + (row.section ? ' ' + row.section + ' 班' : ''));
+    const restored = [...$('course-list').querySelectorAll('button.add')].find(button => button.dataset.course === row.id);
     restored?.focus({preventScroll:true});
     toast(adding ? '已加入 ' + row.name : '已移除 ' + row.name);
   }
@@ -481,11 +518,12 @@ function setupPlanner() {
     if (row.code || row.section) detail.append(create('p','', [row.code,row.section ? row.section + ' 班' : ''].filter(Boolean).join(' · ')));
     const meta = [row.dept,row.teacher,row.credits === null ? '' : row.credits + ' 学分',row.room].filter(Boolean);
     if (meta.length) detail.append(create('p','',meta.join(' · ')));
-    detail.append(create('p','','上课时间　' + (row.times || '待定')));
+    detail.append(create('p','','上课时间　' + (row.slots.length ? row.slots.map(timeLabel).join(' · ') : row.partial ? row.times : '待定')));
     detail.append(create('p','','教学周　' + (row.weeks || '待核对')));
+    if (row.category) detail.append(create('p','','课程类别　' + row.category));
     if (row.note) detail.append(create('p','subtle',row.note));
     if (row.partial) detail.append(create('p','form-error','部分或全部时段无法自动排入课表，请核对原文。'));
-    $('detail-edit').hidden = row.source === 'notice';
+    $('detail-edit').hidden = row.source === 'notice' || row.source === 'portal';
     $('detail-remove').textContent = selected.has(row.id) ? '移出课表' : '加入课表';
     $('detail-dialog').showModal();
   }
@@ -593,10 +631,14 @@ function setupPlanner() {
     setTimeout(() => URL.revokeObjectURL(url),2000);
   });
 
-  for (const id of ['search','dept','category']) $(id).addEventListener(id === 'search' ? 'input' : 'change',() => {
+  for (const id of ['search','dept','category','day-filter','free-filter']) $(id).addEventListener(id === 'search' ? 'input' : 'change',() => {
     limit = 50;
     $('course-list').scrollTop = 0;
     renderCatalog();
+  });
+  for (const button of document.querySelectorAll('[data-department]')) button.addEventListener('click',() => {
+    $('dept').value = $('dept').value === button.dataset.department ? '' : button.dataset.department;
+    $('dept').dispatchEvent(new Event('change'));
   });
   for (const current of ['all','picked']) $(current + '-tab').addEventListener('click',() => {
     mode = current;
@@ -604,6 +646,8 @@ function setupPlanner() {
     $('search').value = '';
     $('dept').value = '';
     $('category').value = '';
+    $('day-filter').value = '';
+    $('free-filter').checked = false;
     $('course-list').scrollTop = 0;
     renderCatalog();
   });
@@ -611,6 +655,7 @@ function setupPlanner() {
   $('week').addEventListener('change',() => { selectedWeek = Number($('week').value); renderBoard(); });
   $('print').addEventListener('click',() => window.print());
   $('save-status').textContent = canSave ? '排课方案保存在当前浏览器' : '当前浏览器无法保存方案';
+  for (const [index,day] of [...DAYS].entries()) $('day-filter').add(new Option('周' + day,index + 1));
   setupGrid();
   render();
 }
