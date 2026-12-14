@@ -59,7 +59,25 @@ h1 em{font-weight:400;letter-spacing:-.075em;color:var(--orange);margin-left:-.0
 .actions .plain{gap:10px}
 .plate{width:113%;margin-left:-6.5%;position:relative;aspect-ratio:8/7;isolation:isolate}
 .guides,.orbit,.fruit,canvas{position:absolute;width:100%;height:100%;inset:0}
-.fruit{display:grid;place-items:center;transform:translate(var(--x,0),var(--y,0));transition:transform .85s cubic-bezier(.2,.65,.26,1)}
+.fruit{display:grid;place-items:center;cursor:crosshair;touch-action:pan-y pinch-zoom;user-select:none;-webkit-tap-highlight-color:transparent}
+.fruit:disabled{cursor:default}
+.guides,.orbit{pointer-events:none}
+.satellite{opacity:0}
+#pause-motion{position:absolute;right:5.4%;bottom:8.4%;width:42px;height:42px;display:grid;place-items:center;opacity:.67;border-radius:50%;background:var(--paper);transition:opacity .25s}
+#pause-motion:hover{opacity:1;color:var(--accent)}
+#pause-motion svg{width:30px;height:30px}
+#pause-motion[hidden],#pause-motion[aria-pressed=false] .resume,#pause-motion[aria-pressed=true] .pause{display:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+  .intro>*{animation:lift-in .86s cubic-bezier(.16,.8,.29,1) backwards}
+  .intro h1{animation-delay:.08s}
+  .intro p{animation-delay:.16s}
+  .intro .actions{animation-delay:.24s}
+  .guides>circle{animation:spin-guide 90s linear infinite;transform-origin:320px 282px}
+  .plate.paused .guides>circle{animation-play-state:paused}
+  @keyframes spin-guide{to{transform:rotate(360deg)}}
+  @keyframes lift-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
 .fruit .mark{width:54%;transform:rotate(8deg)}
 .plate.ready .mark{display:none}
 .band{border-block:1px solid var(--line)}
@@ -240,29 +258,36 @@ html:lang(zh-Hans) .intro p{max-width:19em}
         <a class="plain" href="#people"><span data-en="Meet the team" data-zh="认识团队">Meet the team</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
-    <div class="plate" aria-hidden="true">
-      <svg viewBox="0 0 640 560" class="guides" fill="none" stroke="#b4a590" stroke-width=".85">
+    <div class="plate">
+      <svg viewBox="0 0 640 560" class="guides" aria-hidden="true" fill="none" stroke="#b4a590" stroke-width=".85">
         <circle cx="320" cy="282" r="249" stroke-dasharray="2 5" opacity=".68"/>
-        <path d="M47 84h14m-7-7v14m523 394h14m-7-7v14M47 485h14m-7-7v14M577 84h14m-7-7v14" stroke="#968876"/>
+        <path d="M47 84h14m-7-7v14M47 485h14m-7-7v14M577 84h14m-7-7v14" stroke="#968876"/>
         <g transform="rotate(-23 320 297)">
           <path d="M16 297a304 109 0 0 1 608 0" stroke="#aea08d"/>
-          <circle cx="67" cy="236.5" r="4.7" fill="#25241f" stroke="none"/>
-          <circle cx="566" cy="233" r="7.6" fill="#f96437" stroke="none"/>
+          <g class="satellite" stroke="none" fill="#ff673c"><circle r="7"/><circle r="12" fill="none" stroke="#ff673c" stroke-width=".9"/></g>
+          <g class="satellite" stroke="none" fill="#26241f"><circle r="4.6"/></g>
         </g>
       </svg>
-      <div class="fruit"><svg class="mark" viewBox="0 0 42 44" aria-hidden="true">
+      <button type="button" class="fruit"><span class="sr-only" data-en="Scatter and reassemble the peach" data-zh="让桃子散开再聚合">Scatter and reassemble the peach</span><svg class="mark" viewBox="0 0 42 44" aria-hidden="true">
   <path fill="currentColor" d="M19.6 11.6Q20 1 36 1Q32 12 19.6 11.6Z"/>
   <path fill="#fa6036" d="M21 14C7 7-2 20 4.6 31.5Q9 39 20.8 43C45 35 42.5 9.6 25.2 13.1C20 14.4 16.7 22 19.3 33C15 26 15.9 18.5 21 14Z"/>
-</svg><canvas width="1280" height="1120"></canvas></div>
-      <svg viewBox="0 0 640 560" class="orbit" fill="none">
+</svg><canvas width="1280" height="1120"></canvas></button>
+      <svg viewBox="0 0 640 560" class="orbit" aria-hidden="true" fill="none">
         <g transform="rotate(-23 320 297)">
           <path d="M16 297a304 109 0 0 0 608 0" stroke="#fffaf2" stroke-width="1.8"/>
           <path d="M16 297a304 109 0 0 0 608 0" stroke="#927865" stroke-width=".82"/>
-          <circle cx="120" cy="379" r="7" fill="#ff673c"/>
-          <circle cx="120" cy="379" r="12" stroke="#ff673c" stroke-width=".8"/>
-          <circle cx="590" cy="347" r="4.6" fill="#26241f"/>
+          <g class="satellite" stroke="none" fill="#ff673c"><circle r="7"/><circle r="12" fill="none" stroke="#ff673c" stroke-width=".9"/></g>
+          <g class="satellite" stroke="none" fill="#26241f"><circle r="4.6"/></g>
         </g>
       </svg>
+      <button id="pause-motion" type="button" aria-pressed="false" hidden>
+        <span class="sr-only" data-en="Pause animation" data-zh="暂停动画">Pause animation</span>
+        <svg viewBox="0 0 30 30" fill="currentColor" aria-hidden="true">
+          <circle cx="15" cy="15" r="14" stroke="currentColor" stroke-width=".8" fill="none"/>
+          <path class="pause" d="M11 10h2.6v10H11zm5.4 0H19v10h-2.6z"/>
+          <path class="resume" d="M12 9.5l9 5.5-9 5.5z"/>
+        </svg>
+      </button>
     </div>
   </section>
   <div class="band">
@@ -475,77 +500,335 @@ steps.forEach((item,i) => item.addEventListener('toggle', () => {
 }))
 arrange(0)
 
-// A parametric peach. Each sample is projected from a deformed sphere.
-// Separate the two lobes along the suture, then pitch the stem toward the viewer.
-function specimen(dot) {
-  let seed = 37
+// Store the actual depth of each sample. The renderer projects from 3D on every frame.
+function seedCloud(stride) {
+  const points = []
+  let seed = 81, counter = 0
   const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647
   const {sin, cos, PI, exp, abs, pow} = Math
   const jitter = () => rand()+rand()+rand()-1.5
-  const shade = ['#ffb362','#ff995a','#ff7949','#f45937','#df402b','#cb2f1c','#84251d']
+  const shade = [0xffb362,0xff995a,0xff7949,0xf45937,0xdf402b,0xcb2f1c,0x84251d]
+  function add(x,y,z,r,rgb,opacity,kind) {
+    if (counter++ % stride) return
+    const band = rand(), phase = rand()*PI*2
+    // Start on a set of tilted, slightly irregular rings.
+    const ring = 30 + 252*Math.sqrt(band)
+    const thickness = 15 + 32*band
+    const a = (Math.floor(phase/Math.PI))*PI + 5.9*Math.sqrt(band) + jitter()*.22
+    const u = ring*cos(a), v = ring*sin(a)
+    const h = thickness*jitter()+9*sin(a*2+band*5)
+    points.push(x,y,z,r*Math.sqrt(stride),rgb>>16,rgb>>8&255,rgb&255,opacity,
+      u,v,h,rand(),rand(),kind)
+  }
   for (let row=1; row<224; row++) {
     const lat = PI * row/224
     const count = Math.round(490*sin(lat)**.7)
-    for (let i=0; i<count; i++) {
-      const t = lat+jitter()*.009, a = 2*PI*(i+rand()*.42)/count+.085*sin(t*6)
-      const u = cos(t), r = sin(t), side = cos(a), face = sin(a)
-      const fold = exp(-abs(side)*10)
-      const radius = 194*r*(1+.19*u)*(1-.14*fold)
-      const x = radius*side, z = radius*face*.96
-      const y = -181*u + 62*exp(-t*t*4.4) + 13*exp(-((PI-t)**2)*15) + 12*fold*u**3
-      const yaw = -.36 + .16*u
-      const X = x*cos(yaw)+z*sin(yaw), Z = z*cos(yaw)-x*sin(yaw)
-      const Y = y*.978+Z*.208
-      const visible = Z/185 + u*.21
-      const fuzz = rand()<.135 ? rand()**3*38 : 1.15
-      let light = -.48*X/195-.57*Y/181+.66*visible
-      light += (side<0 ? .32 : -.45)*exp(-abs(side)*5) - fold*.22
-      const dark = Math.min(6,Math.max(0,Math.floor(4.67-4.7*light + jitter()*1.32 + fold*1.4)))
-      const back = visible<-.05
-      dot(316+X*.996-Y*.087+jitter()*fuzz, 317+Y*.996+X*.087+jitter()*fuzz,
-          (.47+rand()*.76)*(back ? .79 : 1)*(1-.22*light),
-          back?'#ff995a':shade[dark], (back ? .30 : .84)*(fuzz>3 ? .6 : 1))
+    for (let i=0;i<count;i++) {
+      const t=lat+jitter()*.009, a=2*PI*(i+rand()*.42)/count+.085*sin(t*6)
+      const u=cos(t), r=sin(t), side=cos(a), face=sin(a)
+      const fold=exp(-abs(side)*10)
+      const radius=194*r*(1+.19*u)*(1-.14*fold)
+      const x=radius*side, z=radius*face*.96
+      const y=-181*u+62*exp(-t*t*4.4)+13*exp(-((PI-t)**2)*15)+12*fold*u**3
+      const yaw=-.36+.16*u
+      const X=x*cos(yaw)+z*sin(yaw), Z=z*cos(yaw)-x*sin(yaw)
+      const Y=y*.978+Z*.208, depth=Z*.978-y*.208
+      const fuzz=rand()<.135 ? rand()**3*38 : 1.15
+      let light=-.48*X/195-.57*Y/181+.66*depth/185
+      light+=(side<0 ? .32 : -.45)*exp(-abs(side)*5)-fold*.22
+      const dark=Math.min(6,Math.max(0,Math.floor(4.67-4.7*light+jitter()*1.32+fold*1.4)))
+      add(X*.996-Y*.087+jitter()*fuzz-4,Y*.996+X*.087+jitter()*fuzz+25,depth,
+          (.47+rand()*.76)*(1-.22*light),shade[dark],fuzz>3 ? .53 : .88,0)
     }
   }
-  // Stem and the two surfaces of a folded leaf.
-  for(let i=0;i<1150;i++){
+  for (let i=0;i<1150;i++) {
     const t=rand(), w=rand()
-    dot(327-19*t-30*t*t+11*w+jitter(),188-108*t+8*w+jitter(),rand()+.53,w>.5?'#bd5533':'#642f21',.75)
+    add(7-19*t-30*t*t+11*w+jitter(),-104-108*t+8*w+jitter(),29-t*12+jitter()*7,
+        rand()+.53,w>.5 ? 0xbd5533 : 0x642f21,.78,1)
   }
-  for(let i=0;i<10400;i++){
+  for (let i=0;i<10400;i++) {
     const t=rand(), v=rand()*2-1
     const w=pow(sin(t*PI),1.28)*(39+6*sin(6*t))*v
-    const x=309+192*t+.53*w, y=123-72*t-12*sin(t*PI)-6*sin(2*PI*t)+w
+    const x=-11+192*t+.53*w, y=-169-72*t-12*sin(t*PI)-6*sin(2*PI*t)+w
     const vein=sin(48*t-4*abs(v))>.88
-    if(abs(v)<.047 && rand()<.89)continue
-    dot(x+jitter()*1.7,y+jitter()*1.6,.36+rand()*.81,
-        v<0?(vein?'#bf4b2e':'#ff8345'):(vein?'#8d281d':'#d73e26'), .5+rand()*.49)
+    if (abs(v)<.047 && rand()<.89) continue
+    add(x+jitter()*1.7,y+jitter()*1.6,18+46*sin(t*PI)+w*.56-52*t,
+        .36+rand()*.81,v<0 ? (vein ? 0xbf4b2e : 0xff8345) : (vein ? 0x8d281d : 0xd73e26),.5+rand()*.49,2)
+  }
+  return new Float32Array(points)
+}
+
+const clamp = x => x<0 ? 0 : x>1 ? 1 : x
+const smooth = x => (x=clamp(x), x*x*(3-2*x))
+function project(source,out,drift,state,dt) {
+  const {sin,cos,sqrt,exp} = Math
+  const {time:t,turn,tilt,entry,burst,scroll,pointerX,pointerY,pressure} = state
+  const pitch=tilt+.105*sin(t*1.4)
+  const yaw=turn+.45*sin(t*.91)+.09*sin(t*1.84)
+  const roll=.057*sin(t*1.18)
+  const ca=cos(yaw),sa=sin(yaw),cb=cos(pitch),sb=sin(pitch),cc=cos(roll),sc=sin(roll)
+  const floatY=8*sin(1.65*t)
+  const wave=2.4*t, sway=10*sin(t*1.9)
+  const recovery=exp(-dt*7.8)
+  const moving=entry<1 || burst<1 || scroll>0
+  const spin=(1-entry)*4.5+burst*7.4+scroll*3.8+t*.72
+  const reach=1.0/90
+  for(let i=0,j=0,k=0;i<source.length;i+=14,j+=7,k+=2){
+    const x=source[i], y=source[i+1], z=source[i+2], kind=source[i+13]
+    const seed=source[i+11], pace=source[i+12]
+    const pulse=sin(y*.027-wave+z*.008)
+    const scale=1+.014*pulse
+    const X=(ca*x+sa*z)*scale, Z=ca*z-sa*x
+    const Y=cb*y+sb*Z+(kind===2 ? x*.046*sway : 0)
+    const depth=cb*Z-sb*y
+    const lens=1+depth*.00029
+    let px=(cc*X-sc*Y)*lens
+    let py=(sc*X+cc*Y)*lens+floatY
+    let fade=0
+    if (moving) {
+      const start=1-smooth((entry-.32*seed-.12*(1-y/280))/.54)
+      const release=smooth((burst-.11*seed)/.27)*(1-smooth((burst-.43-.19*pace)/.38))
+      fade=Math.max(start,release,smooth((scroll-.25*seed)/.75))
+      if (fade>0) {
+        const a=spin+(pace-.5)*.23
+        const c=cos(a),s=sin(a)
+        const u=source[i+8],v=source[i+9]
+        const across=c*u-s*v, around=s*u+c*v
+        const height=around*.58+source[i+10]
+        const twist=.67*fade*(1-fade)*4
+        const ct=cos(twist),st=sin(twist)
+        const sx=px*ct-py*st,sy=px*st+py*ct
+        px=sx+(across*.923+height*.385-sx)*fade
+        py=sy+(height*.923-across*.385-sy)*fade
+      }
+    }
+    const dx=px+320-pointerX, dy=py+292-pointerY
+    const d2=dx*dx+dy*dy
+    let ax=0,ay=0
+    if(pressure>0 && d2<8100){
+      const dist=sqrt(d2)+.1
+      const force=pressure*(1-dist*reach)**2*(8+seed*seed*124)/dist
+      ax=(dx*.60-1.12*dy)*force
+      ay=(dy*.60+1.12*dx)*force
+    }
+    const follow=ax||ay ? recovery*recovery : recovery
+    const ox=drift[k]=ax+(drift[k]-ax)*follow
+    const oy=drift[k+1]=ay+(drift[k+1]-ay)*follow
+    const front=kind ? 1 : clamp(.56+depth*.013)
+    const v2=(.5+.5*pulse)**2, v4=v2*v2
+    const lit=v4*v4*v2
+    const glint=lit*(.18+.4*seed)+fade*.18
+    out[j]=320+px+ox
+    out[j+1]=292+py+oy
+    out[j+2]=source[i+3]*(.79+.21*front+.19*lit)*(1-fade*.23)
+    out[j+3]=source[i+4]+(255-source[i+4])*glint
+    out[j+4]=source[i+5]+(179-source[i+5])*glint
+    out[j+5]=source[i+6]+(88-source[i+6])*glint
+    out[j+6]=source[i+7]*(.25+.75*front)*(1-.31*fade)
   }
 }
-const plate = $('.plate')
-const ctx = plate.querySelector('canvas').getContext('2d')
-if (ctx) {
-  ctx.scale(2,2)
-  specimen((x,y,r,color,alpha) => {
-    ctx.fillStyle = color
-    ctx.globalAlpha = alpha
-    ctx.beginPath()
-    ctx.arc(x,y,r,0,2*Math.PI)
-    ctx.fill()
-  })
-  plate.classList.add('ready')
+
+// One GPU draw call for the entire point cloud. Software-only browsers use a smaller cloud.
+function makeRenderer(canvas) {
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,powerPreference:'low-power'})
+  if (!gl) return null
+  const program=gl.createProgram()
+  function compile(type,source) {
+    const shader=gl.createShader(type)
+    gl.shaderSource(shader,source)
+    gl.compileShader(shader)
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader))
+    gl.attachShader(program,shader)
+    gl.deleteShader(shader)
+  }
+  compile(gl.VERTEX_SHADER,`
+    attribute vec3 point;
+    attribute vec4 tint;
+    varying mediump vec4 color;
+    varying mediump float size;
+    uniform float scale;
+    void main(){
+      gl_Position=vec4(point.x/320.0-1.0,1.0-point.y/280.0,0.0,1.0);
+      size=2.0*point.z*scale+1.0;
+      gl_PointSize=size;
+      color=vec4(tint.rgb/255.0,tint.a);
+    }`)
+  compile(gl.FRAGMENT_SHADER,`
+    precision mediump float;
+    varying vec4 color;
+    varying float size;
+    void main(){
+      float coverage=clamp((0.5-distance(gl_PointCoord,vec2(0.5)))*size,0.0,1.0);
+      float a=color.a*coverage;
+      gl_FragColor=vec4(color.rgb*a,a);
+    }`)
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
+  gl.useProgram(program)
+  gl.uniform1f(gl.getUniformLocation(program,'scale'),canvas.width/640)
+  gl.enable(gl.BLEND)
+  gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+  for(const [name,n,offset] of [['point',3,0],['tint',4,12]]){
+    const loc=gl.getAttribLocation(program,name)
+    gl.vertexAttribPointer(loc,n,gl.FLOAT,false,28,offset)
+    gl.enableVertexAttribArray(loc)
+  }
+  return data => {
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    gl.bufferData(gl.ARRAY_BUFFER,data,gl.STREAM_DRAW)
+    gl.drawArrays(gl.POINTS,0,data.length/7)
+  }
 }
-const motion = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)')
-plate.addEventListener('pointermove', e => {
-  if (!motion.matches) return
-  const b = plate.getBoundingClientRect()
-  plate.style.setProperty('--x', ((e.clientX-b.left)/b.width-.5)*16+'px')
-  plate.style.setProperty('--y', ((e.clientY-b.top)/b.height-.5)*14+'px')
-})
-plate.addEventListener('pointerleave', () => {
-  plate.style.removeProperty('--x')
-  plate.style.removeProperty('--y')
-})
+function software(canvas) {
+  const ctx=canvas.getContext('2d')
+  if(!ctx) return null
+  ctx.scale(canvas.width/640,canvas.width/640)
+  const colors=Array.from({length:40},(_,i)=>'rgb('+(175+(i>>3)*20)+','+(38+(i%8)*22)+','+(25+(i%8)*10)+')')
+  return data => {
+    ctx.clearRect(0,0,640,560)
+    for(let i=0;i<data.length;i+=7){
+      const r=data[i+2]*.9
+      const red=Math.max(0,Math.min(4,Math.round((data[i+3]-175)/20)))
+      const green=Math.max(0,Math.min(7,Math.round((data[i+4]-38)/22)))
+      ctx.fillStyle=colors[red*8+green]
+      ctx.globalAlpha=data[i+6]
+      ctx.fillRect(data[i]-r,data[i+1]-r,2*r,2*r)
+    }
+  }
+}
+
+function animatePeach(){
+  const plate=$('.plate'), fruit=$('.fruit'), pause=$('#pause-motion')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const small=matchMedia('(max-width:760px)').matches
+  let canvas=fruit.querySelector('canvas')
+  if(small){canvas.width=960;canvas.height=840}
+  let render
+  try {render=makeRenderer(canvas)} catch(err) {console.warn('Using canvas fallback',err)}
+  const gpu=!!render
+  if(!gpu){
+    const replacement=canvas.cloneNode(false)
+    canvas.replaceWith(replacement)
+    canvas=replacement
+    render=software(canvas)
+  }
+  if(!render) return
+  const data=seedCloud(gpu ? (small ? 3 : 2) : 8)
+  const out=new Float32Array(data.length/2)
+  const drift=new Float32Array(data.length/7)
+  const state={time:0,turn:0,tilt:0,entry:0,burst:1,scroll:0,pointerX:320,pointerY:290,pressure:0}
+  const target={turn:0,tilt:0,pressure:0}
+  let running=true, inView=true, lost=false, last=null, request=0
+  const satellites=[...plate.querySelectorAll('.satellite')]
+  function updateOrbit() {
+    const angle=state.time*.78+state.burst*Math.PI*2+state.entry*Math.PI*2
+    satellites.forEach((node,i)=>{
+      const phase=angle+(i%2)*Math.PI
+      const front=Math.sin(phase)>=0
+      node.style.opacity=front===(i>=2) ? 1 : 0
+      node.setAttribute('transform','translate('+(320+304*Math.cos(phase))+' '+(297+109*Math.sin(phase))+')')
+    })
+  }
+  function paint(dt){
+    project(data,out,drift,state,dt)
+    render(out)
+    updateOrbit()
+    plate.classList.add('ready')
+  }
+  function frame(now) {
+    request=0
+    if(last!==null && now-last<(gpu && !small ? 15 : 30)){
+      request=requestAnimationFrame(frame)
+      return
+    }
+    const dt=last===null ? 0 : Math.min(.055,(now-last)/1000)
+    last=now
+    state.time+=dt
+    state.entry=Math.min(1,state.entry+dt/1.94)
+    state.burst=Math.min(1,state.burst+dt/2.24)
+    for(const key of ['turn','tilt','pressure']){
+      state[key]+=(target[key]-state[key])*(1-Math.exp(-dt*7))
+    }
+    if(state.pressure<.001 && target.pressure===0) state.pressure=0
+    paint(dt)
+    request=requestAnimationFrame(frame)
+  }
+  function sync(){
+    cancelAnimationFrame(request)
+    request=0
+    last=null
+    pause.hidden=reduced.matches
+    fruit.disabled=reduced.matches
+    if (lost || !inView || document.hidden) return
+    onScroll()
+    if (reduced.matches){
+      Object.assign(state,{entry:1,burst:1,time:0,turn:0,tilt:0,pressure:0,scroll:0})
+      drift.fill(0)
+      paint(0)
+    } else if(running) request=requestAnimationFrame(frame)
+    else paint(0)
+  }
+  function setRunning(value){
+    running=value
+    pause.setAttribute('aria-pressed',String(!value))
+    plate.classList.toggle('paused',!value)
+    sync()
+  }
+  function leave(){
+    Object.assign(target,{turn:0,tilt:0,pressure:0})
+  }
+  fruit.addEventListener('pointermove',e=>{
+    if(reduced.matches || !running || e.pointerType==='touch')return
+    const b=fruit.getBoundingClientRect()
+    const u=(e.clientX-b.left)/b.width, v=(e.clientY-b.top)/b.height
+    state.pointerX=u*640
+    state.pointerY=v*560
+    target.turn=(u-.5)*1.14
+    target.tilt=(v-.5)*.36
+    target.pressure=1
+  })
+  fruit.addEventListener('pointerleave',leave)
+  fruit.addEventListener('pointercancel',leave)
+  fruit.addEventListener('click',()=>{
+    if(reduced.matches) return
+    if(!running) setRunning(true)
+    if(state.entry<.7 || state.burst<1) return
+    state.burst=0
+  })
+  pause.addEventListener('click',()=>setRunning(!running))
+  function onScroll(){
+    const b=plate.getBoundingClientRect()
+    state.scroll=reduced.matches ? 0 : clamp(($('header').offsetHeight-b.top)/Math.max(1,b.height)*1.36)
+  }
+  addEventListener('scroll',onScroll,{passive:true})
+  addEventListener('resize',onScroll)
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      inView=entry.isIntersecting
+      if(!inView) leave()
+      sync()
+    }).observe(plate)
+  }
+  if(gpu){
+    canvas.addEventListener('webglcontextlost',e=>{
+      e.preventDefault()
+      lost=true
+      plate.classList.remove('ready')
+      sync()
+    })
+    canvas.addEventListener('webglcontextrestored',()=>{
+      render=makeRenderer(canvas)
+      lost=false
+      sync()
+    })
+  }
+  document.addEventListener('visibilitychange',sync)
+  reduced.addEventListener('change',()=>{leave();onScroll();sync()})
+  onScroll()
+  sync()
+}
+animatePeach()
 </script>
 </body>
 </html>
