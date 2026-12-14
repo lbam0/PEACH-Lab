@@ -1,130 +1,551 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="PEACH Lab — interdisciplinary research across decision-making, neuroscience, AI, computation, society, and economics.">
-<title>PEACH Lab — Decisions Across Minds, Machines & Society</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f5">
+<meta name="description" content="PEACH Lab studies how people and machines make decisions and how those choices shape society. Meet the research team and explore our work.">
+<title>PEACH Lab — Decisions Across Minds, Machines &amp; Society</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2042%2044%22%20aria-hidden%3D%22true%22%3E%0A%20%20%3Cpath%20fill%3D%22%2324221e%22%20d%3D%22M19.6%2011.6Q20%201%2036%201Q32%2012%2019.6%2011.6Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23fa6036%22%20d%3D%22M21%2014C7%207-2%2020%204.6%2031.5Q9%2039%2020.8%2043C45%2035%2042.5%209.6%2025.2%2013.1C20%2014.4%2016.7%2022%2019.3%2033C15%2026%2015.9%2018.5%2021%2014Z%22%2F%3E%0A%3C%2Fsvg%3E">
 <style>
-:root{--black:#090909;--paper:#fff;--ink:#101010;--muted:#777;--peach:#f29572;--peach-hot:#ff7953;--line:#dededb;--serif:"Iowan Old Style","Baskerville","Palatino Linotype",Georgia,serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--max:1320px;--ease:cubic-bezier(.2,.75,.25,1)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;background:#fff;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.shell{width:min(var(--max),calc(100% - 72px));margin-inline:auto}.progress{position:fixed;z-index:20;left:0;top:0;width:100%;height:2px;background:transparent}.progress i{display:block;height:100%;width:0;background:var(--peach-hot);box-shadow:0 0 10px var(--peach-hot)}.topbar{position:absolute;z-index:10;top:0;left:0;width:100%;color:#fff}.nav{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.15)}.brand{display:flex;align-items:center;gap:12px}.mark{width:30px;height:34px;color:var(--peach)}.brandname{font:600 14px var(--serif);letter-spacing:.2em}.brandtag{font-size:8px;letter-spacing:.16em;color:#aaa;text-transform:uppercase;margin-top:5px}.navright{display:flex;gap:34px;align-items:center}.navright a,.lang{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#d0cfcd}.navright a{transition:color .2s}.navright a:hover{color:var(--peach)}.lang{border:1px solid #444;background:none;padding:10px 12px;color:white;cursor:pointer}.hero{height:max(760px,100svh);min-height:700px;position:relative;background:radial-gradient(ellipse at 71% 47%,#25221f 0%,#121110 31%,#090909 67%);color:#fff;overflow:hidden;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.19;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:90px 90px;mask-image:linear-gradient(90deg,transparent,black 50%,black)}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,9,9,.98) 0%,rgba(9,9,9,.92) 36%,rgba(9,9,9,.32) 67%,rgba(9,9,9,.08) 100%)}.hero-inner{height:100%;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;padding-top:70px;position:relative}.hero-copy{position:relative;z-index:3;padding:0 0 7vh}.kicker{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.25em;font-size:9px;color:#b4b0ac}.kicker span{height:1px;width:29px;background:var(--peach)}.hero h1{font:400 clamp(78px,12.7vw,178px)/.78 var(--serif);letter-spacing:-.075em;margin:39px 0 32px}.hero h1 span{display:block}.hero h1 .peach-word{color:var(--peach);font-style:italic;font-weight:400;padding-left:.3em}.hero-tagline{font:italic clamp(20px,2.3vw,31px)/1.25 var(--serif);color:#f0ede9;max-width:490px;margin:0}.hero-sub{font-size:12px;line-height:1.8;color:#aaa5a0;max-width:390px;margin:21px 0 34px}.hero-cta{display:inline-flex;gap:22px;align-items:center;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#fff}.hero-cta b{display:grid;place-items:center;border:1px solid #6e6862;border-radius:50%;width:35px;height:35px;color:var(--peach);font-size:17px;font-weight:400;transition:.35s var(--ease)}.hero-cta:hover b{background:var(--peach);color:#111;transform:translateY(4px)}.hero-meta{position:absolute;left:0;bottom:33px;font-size:8px;color:#79746e;letter-spacing:.17em;text-transform:uppercase}.hero-visual{height:min(720px,83vh);min-height:470px;position:relative;display:grid;place-items:center;perspective:1000px;transform:translateX(4%)}.halo{position:absolute;width:min(44vw,540px);aspect-ratio:1;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 80px rgba(244,135,97,.08),inset 0 0 80px rgba(255,255,255,.025)}.halo:before,.halo:after{content:"";position:absolute;inset:8%;border:1px solid rgba(255,255,255,.09);border-radius:50%;transform:rotateX(72deg) rotateZ(-22deg)}.halo:after{inset:19%;transform:rotateY(70deg) rotateZ(28deg);border-color:rgba(243,146,114,.25)}.orbit{position:absolute;width:min(50vw,620px);height:min(50vw,620px);border:1px solid rgba(242,149,114,.32);border-radius:50%;transform:rotateX(72deg) rotateZ(-26deg);animation:orbit 20s linear infinite}.orbit:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--peach-hot);top:15%;left:17%;box-shadow:0 0 20px 5px rgba(255,121,83,.6)}.orbit.two{width:min(43vw,520px);height:min(43vw,520px);transform:rotateX(68deg) rotateZ(50deg);animation:orbit 26s linear infinite reverse;border-color:rgba(255,255,255,.14)}.orbit.two:before{width:5px;height:5px;left:76%;top:73%;background:#fff;box-shadow:0 0 20px 4px rgba(255,255,255,.4)}.object{width:min(30vw,345px);min-width:230px;aspect-ratio:.8;position:relative;transform-style:preserve-3d;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65))}.object svg{width:100%;height:100%;overflow:visible}.object-glow{position:absolute;z-index:-1;inset:16%;border-radius:50%;background:#fc7752;filter:blur(90px);opacity:.32;animation:pulse 5s ease-in-out infinite}.visual-label{position:absolute;right:-4%;top:18%;writing-mode:vertical-rl;font:italic 11px var(--serif);letter-spacing:.15em;color:#b7b0a9}.visual-coord{position:absolute;bottom:11%;left:3%;font-size:8px;letter-spacing:.2em;color:#aaa;text-transform:uppercase;line-height:1.9}.scroll-hint{position:absolute;right:0;bottom:32px;display:flex;gap:13px;align-items:center;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#aaa;writing-mode:vertical-rl}.scroll-hint i{height:55px;width:1px;background:linear-gradient(#f29572,transparent);animation:scrollline 1.7s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotateY(-8deg) rotateX(3deg)}50%{transform:translateY(-19px) rotateY(8deg) rotateX(-2deg)}}@keyframes orbit{to{rotate:360deg}}@keyframes pulse{0%,100%{opacity:.2;transform:scale(.85)}50%{opacity:.45;transform:scale(1.12)}}@keyframes scrollline{0%,100%{transform:scaleY(.55);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
-.marquee{overflow:hidden;background:#fff;border-bottom:1px solid var(--line);height:80px;display:flex;align-items:center}.marquee-track{display:flex;gap:34px;align-items:center;white-space:nowrap;animation:marquee 32s linear infinite;font:italic 17px var(--serif);color:#8a8782}.marquee-track span{display:flex;align-items:center;gap:32px}.marquee-track b{font:normal 9px var(--sans);color:var(--peach);letter-spacing:.2em}@keyframes marquee{to{transform:translateX(-50%)}}
-.section{position:relative;padding:clamp(92px,12vw,168px) 0;background:#fff;overflow:hidden}.section-head{display:grid;grid-template-columns:.48fr 1.52fr;gap:60px;align-items:start}.eyebrow{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#b8755c;display:flex;gap:12px;align-items:center}.eyebrow:before{content:"";width:25px;height:1px;background:currentColor}.section h2{font:400 clamp(44px,7vw,91px)/.98 var(--serif);letter-spacing:-.055em;margin:0;max-width:900px}.section h2 em{color:#bd775d;font-weight:400}.manifesto-copy{grid-column:2;margin:34px 0 0;max-width:630px;color:#777;font:17px/1.85 var(--serif)}.manifesto-foot{margin:85px 0 0 32%;display:flex;align-items:center;gap:25px;color:#8b8782;font-size:9px;text-transform:uppercase;letter-spacing:.2em}.manifesto-foot i{width:70px;height:70px;border:1px solid #dedbd7;border-radius:50%;display:grid;place-items:center;color:#bd775d;font:italic 24px var(--serif)}.feature{background:#080808;color:#fff;padding:0;min-height:100vh}.feature-sticky{min-height:100vh;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:4vw;padding:110px 0}.feature-copy{position:relative;z-index:2}.feature h2{max-width:600px}.feature h2 em{color:var(--peach)}.feature-copy p{font:16px/1.85 var(--serif);color:#aaa;max-width:440px;margin:27px 0}.feature-copy .eyebrow{color:var(--peach)}.feature-visual{height:620px;position:relative;display:grid;place-items:center;overflow:hidden}.feature-visual:before{content:"";position:absolute;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(242,149,114,.17),transparent 65%)}.pulse-ring{position:absolute;width:70%;aspect-ratio:1;border:1px solid rgba(242,149,114,.35);border-radius:50%;animation:ring 5s ease-out infinite}.pulse-ring:nth-child(2){animation-delay:1.7s}.pulse-ring:nth-child(3){animation-delay:3.4s}@keyframes ring{0%{transform:scale(.36);opacity:0}20%{opacity:.7}100%{transform:scale(1.18);opacity:0}}.choice-orbit{position:relative;width:min(32vw,380px);aspect-ratio:1;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:inset 0 0 40px rgba(255,255,255,.03)}.choice-orbit:before,.choice-orbit:after{content:"";position:absolute;width:72%;height:72%;border-radius:50%;border:1px solid rgba(255,255,255,.16);transform:rotateX(70deg) rotateZ(28deg)}.choice-orbit:after{width:55%;height:55%;border-color:rgba(242,149,114,.45);transform:rotateY(66deg) rotateZ(-42deg)}.choice-core{width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe3d4,#ed9b78 38%,#a74e35 75%,#3c1710);box-shadow:0 0 70px rgba(241,121,82,.6),inset -10px -13px 23px rgba(55,20,12,.55);animation:float 5.5s ease-in-out infinite}.node{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 25px 5px rgba(255,255,255,.4)}.node.n1{top:3%;left:52%}.node.n2{bottom:16%;left:10%;background:var(--peach)}.node.n3{right:5%;bottom:22%;width:8px;height:8px}.feature-caption{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#827c77;white-space:nowrap}.pillars{padding-top:155px}.pillars-intro{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:70px}.pillars-intro .eyebrow{margin-bottom:22px}.pillars-intro p{font:16px/1.75 var(--serif);color:#777;max-width:360px;margin:0 0 5px}.pillar-list{border-top:1px solid var(--line)}.pillar{display:grid;grid-template-columns:100px 1fr 1fr 40px;gap:28px;align-items:center;padding:31px 0;border-bottom:1px solid var(--line);transition:padding .45s var(--ease)}.pillar:hover{padding-left:14px;padding-right:14px}.pillar-no{font:italic 17px var(--serif);color:#b8755c}.pillar h3{font:400 clamp(25px,3.1vw,39px) var(--serif);margin:0}.pillar p{font-size:12px;line-height:1.8;color:#7a7773;max-width:440px;margin:0}.pillar-arrow{font-size:20px;color:#bc765e;transition:transform .3s}.pillar:hover .pillar-arrow{transform:translate(4px,-4px)}
-.people-section{background:#f7f7f6}.people-intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:55px;gap:30px}.people-intro p{font:16px/1.7 var(--serif);color:#777;max-width:370px;margin:0}.people{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.person{background:#fff;padding:12px 12px 23px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}.person:hover{transform:translateY(-8px);box-shadow:0 22px 55px rgba(0,0,0,.07)}.portrait{position:relative;aspect-ratio:1.08;background:#eee;overflow:hidden;display:grid;place-items:center}.portrait img{width:100%;height:100%;object-fit:cover}.portrait-placeholder{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#fff 0,#eee 54%,#d7d6d2 100%);color:#aaa49e}.portrait-placeholder svg{width:47%;opacity:.5}.portrait-placeholder span{position:absolute;bottom:15px;font-size:8px;letter-spacing:.18em;text-transform:uppercase}.person-meta{padding:20px 10px 0}.person h3{font:400 28px var(--serif);margin:0}.person-role{font-size:8px;letter-spacing:.19em;text-transform:uppercase;color:#bc765e;margin:9px 0 14px}.person p{font:13px/1.7 var(--serif);color:#777;margin:0;min-height:42px}.contact{background:#090909;color:white;padding:clamp(90px,12vw,155px) 0}.contact-grid{display:grid;grid-template-columns:1fr .6fr;gap:70px;align-items:end}.contact .eyebrow{color:var(--peach);margin-bottom:26px}.contact h2{font:400 clamp(49px,8vw,108px)/.91 var(--serif);letter-spacing:-.06em;margin:0}.contact h2 em{color:var(--peach)}.contact-side{font:16px/1.8 var(--serif);color:#aaa}.contact-link{display:inline-flex;align-items:center;gap:15px;margin-top:26px;font-size:9px;letter-spacing:.19em;text-transform:uppercase;color:#fff;border-bottom:1px solid #5a5652;padding-bottom:11px}.contact-link span{color:var(--peach);font-size:17px}.footer{background:#090909;color:#85817c;padding:25px 0 31px;border-top:1px solid #252422}.footer-inner{display:flex;justify-content:space-between;gap:24px;font-size:8px;text-transform:uppercase;letter-spacing:.16em}.footer-brand{color:#eae6e2;font:14px var(--serif);letter-spacing:.2em}.reveal{opacity:0;transform:translateY(38px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.reveal.in{opacity:1;transform:translateY(0)}.delay1{transition-delay:.12s}.delay2{transition-delay:.24s}.delay3{transition-delay:.36s}.hidden{display:none!important}
-@media(max-width:900px){.shell{width:calc(100% - 48px)}.hero-inner{grid-template-columns:1fr .8fr}.hero h1{font-size:clamp(78px,14vw,142px)}.hero-visual{transform:translateX(0)}.section-head{grid-template-columns:.35fr 1.65fr;gap:30px}.feature-sticky{grid-template-columns:1fr 1fr;gap:0}.feature-visual{height:530px}.pillar{grid-template-columns:65px 1fr 1fr 26px;gap:15px}}
-@media(max-width:650px){.shell{width:calc(100% - 36px)}.nav{height:70px}.navright{gap:15px}.navright a{display:none}.brandtag{max-width:215px;font-size:7px}.hero{height:auto;min-height:860px}.hero-inner{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:155px}.hero-copy{padding:0;max-width:530px}.hero h1{font-size:clamp(82px,21vw,132px);margin:33px 0 25px}.hero-tagline{font-size:22px}.hero-sub{font-size:11px;max-width:340px}.hero-visual{position:absolute;right:-23%;bottom:35px;height:440px;width:100%;min-height:0;opacity:.9;transform:scale(.82);transform-origin:center}.hero:after{background:linear-gradient(180deg,#090909 0%,rgba(9,9,9,.88) 48%,rgba(9,9,9,.25) 100%)}.halo{width:370px}.orbit{width:400px;height:400px}.orbit.two{width:340px;height:340px}.object{width:265px}.visual-label{right:10%;top:12%}.visual-coord{bottom:8%;left:13%}.hero-meta{bottom:23px;font-size:7px}.scroll-hint{bottom:23px;right:1px}.marquee{height:67px}.marquee-track{font-size:15px}.section{padding:91px 0}.section-head{display:block}.section h2{font-size:clamp(46px,12vw,72px);margin-top:25px}.manifesto-copy{margin:25px 0 0;font-size:16px}.manifesto-foot{margin:48px 0 0;gap:16px;font-size:7px}.manifesto-foot i{width:55px;height:55px}.feature{min-height:unset}.feature-sticky{min-height:unset;display:flex;flex-direction:column;align-items:stretch;padding:95px 0 30px}.feature h2{font-size:clamp(47px,11.5vw,69px)}.feature-copy p{font-size:15px}.feature-visual{height:390px;width:100%}.choice-orbit{width:290px}.pillars{padding-top:100px}.pillars-intro,.people-intro{display:block;margin-bottom:36px}.pillars-intro p,.people-intro p{margin-top:22px;font-size:15px}.pillar{grid-template-columns:35px 1fr 25px;gap:12px;padding:23px 0;align-items:start}.pillar h3{font-size:27px}.pillar p{grid-column:2/4;grid-row:2;font-size:11px}.pillar-arrow{grid-column:3;grid-row:1}.people{grid-template-columns:1fr;gap:15px}.person{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:12px;padding:10px}.portrait{aspect-ratio:1}.person-meta{padding:0 10px}.person h3{font-size:25px}.person-role{font-size:7px;margin:7px 0 10px}.person p{font-size:12px;min-height:0}.contact-grid{display:block}.contact h2{font-size:clamp(53px,13vw,80px)}.contact-side{margin-top:35px;font-size:15px}.footer-inner{flex-direction:column;gap:13px}.footer{padding:23px 0}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
-/* PEACH editorial art direction: light, architectural, and legible. */
-:root{--black:#fff;--paper:#fff;--ink:#151515;--muted:#62666a;--peach:#9c6854;--peach-hot:#9c6854;--line:#d9dcde;--ease:cubic-bezier(.2,.7,.25,1)}
-body{background:#fff;color:#151515}
-.progress i{background:#9c6854;box-shadow:none}
-.topbar{color:#151515}.nav{border-color:#dfe1e2}.brandname{font-size:17px;color:#151515}.brandtag{font-size:10px;letter-spacing:.1em;color:#666}.mark{color:#9c6854}.navright{gap:32px}.navright a,.lang{font-size:12px;color:#424548;letter-spacing:.1em}.navright a:hover{color:#9c6854}.lang{border-color:#d0d2d4;background:#fff;color:#242424;padding:10px 13px}
-.hero{height:max(760px,94svh);min-height:700px;background:#fff;color:#171717}.hero:before{opacity:.5;background-image:radial-gradient(ellipse at 74% 48%,rgba(224,226,227,.36),transparent 42%),linear-gradient(135deg,transparent 48%,rgba(224,226,227,.16) 49%,transparent 50%);background-size:auto,100% 100%;mask-image:none}.hero:after{display:none}.hero h1{display:flex;gap:.035em;align-items:baseline;font-size:clamp(78px,10vw,140px);line-height:.9;letter-spacing:-.065em;margin:42px 0 31px}.hero h1 span{display:inline}.hero h1 .peach-word{color:#9c6854;font-style:normal;padding:0}.kicker{font-size:11px;letter-spacing:.17em;color:#5f6366}.kicker span{background:#9c6854}.hero-tagline{font-size:clamp(23px,2.5vw,34px);color:#202224}.hero-sub{font-size:15px;line-height:1.85;color:#606468;max-width:430px}.hero-cta{font-size:11px;color:#242629;letter-spacing:.14em}.hero-cta b{width:42px;height:42px;border-color:#b7b9bb;color:#9c6854}.hero-cta:hover b{background:#9c6854;color:#fff}.hero-meta{font-size:10px;color:#686c70;letter-spacing:.14em}.hero-visual{transform:translateX(2%)}.halo{border-color:rgba(75,78,80,.13);box-shadow:0 0 50px rgba(0,0,0,.025),inset 0 0 70px rgba(0,0,0,.02)}.halo:before{border-color:rgba(75,78,80,.1)}.halo:after{border-color:rgba(156,104,84,.16)}.orbit{border-color:rgba(80,83,85,.18);animation-duration:42s}.orbit:before{background:#9c6854;box-shadow:none;width:6px;height:6px}.orbit.two{border-color:rgba(80,83,85,.12);animation-duration:50s}.orbit.two:before{background:#777;box-shadow:none;width:4px;height:4px}.object{filter:drop-shadow(0 20px 22px rgba(0,0,0,.1));animation-duration:8s}.object svg{filter:grayscale(1) brightness(1.25) contrast(.72);opacity:.92}.object-glow{display:none}.visual-label{font-size:11px;color:#666}.visual-coord{font-size:10px;color:#787b7d;letter-spacing:.16em}.scroll-hint{font-size:10px;color:#5f6265}.scroll-hint i{background:linear-gradient(#9c6854,transparent)}
-.marquee{height:82px;background:#fff;border-color:#e2e4e5}.marquee-track{font-size:19px;color:#73777a;animation-duration:44s}.marquee-track b{font-size:10px;color:#9c6854}
-.section{background:#fff}.eyebrow{font-size:11px;letter-spacing:.18em;color:#8d5f4d}.section h2{font-size:clamp(48px,7vw,94px)}.manifesto-copy{font-size:19px;line-height:1.9;color:#606468}.manifesto-foot{font-size:11px;letter-spacing:.16em;color:#696d70}.manifesto-foot i{color:#9c6854;border-color:#d5d7d8}
-.feature{background:#f3f4f4;color:#17191a;border-block:1px solid #e0e2e3}.feature h2 em{color:#9c6854}.feature-copy p{font-size:18px;line-height:1.9;color:#616569}.feature-copy .eyebrow{color:#8d5f4d}.feature-visual:before{background:radial-gradient(circle,rgba(50,52,54,.1),transparent 66%)}.pulse-ring{border-color:rgba(95,98,99,.23);animation-duration:7s}.choice-orbit{border-color:rgba(60,63,65,.22);box-shadow:inset 0 0 40px rgba(0,0,0,.025)}.choice-orbit:before{border-color:rgba(60,63,65,.15)}.choice-orbit:after{border-color:rgba(156,104,84,.35)}.choice-core{background:radial-gradient(circle at 35% 28%,#fff,#e5e6e5 43%,#b9bbbc 76%,#888b8c);box-shadow:0 10px 40px rgba(0,0,0,.12),inset -8px -11px 18px rgba(60,60,60,.12)}.node{background:#fff;box-shadow:0 0 0 1px rgba(30,30,30,.1)}.node.n2{background:#9c6854}.node.n3{background:#6b7073}.feature-caption{font-size:10px;color:#676b6d}
-.pillars-intro p,.people-intro p{font-size:17px;line-height:1.85;color:#606468}.pillar{grid-template-columns:90px 1fr 1fr 40px}.pillar-no{font-size:19px;color:#95624f}.pillar h3{font-size:clamp(27px,3.1vw,40px)}.pillar p{font-size:14px;line-height:1.9;color:#5e6265}.pillar-arrow{font-size:22px;color:#9c6854}
-.people-section{background:#f4f5f5;border-top:1px solid #e3e5e5}.people-intro{margin-bottom:63px}.people-intro h2{max-width:760px}.people{gap:20px}.person{padding:12px 12px 25px;background:#fff}.portrait{background:#e6e8e8}.portrait-placeholder{background:radial-gradient(circle at 50% 38%,#fff 0,#f0f1f1 54%,#dfe1e1 100%);color:#999}.person-meta{padding-top:22px}.person h3{font-size:clamp(24px,2.3vw,31px);letter-spacing:-.02em}.person-name-zh{font-size:13px;color:#74787a;margin-top:5px;letter-spacing:.04em}.person-role{font-size:11px;line-height:1.5;letter-spacing:.12em;color:#8c5e4b;margin:14px 0 12px}.person p{font-size:14px;line-height:1.8;color:#626669;min-height:50px}.person:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(0,0,0,.055)}
-.contact{background:#fff;color:#161819;border-top:1px solid #e1e3e4}.contact h2 em{color:#9c6854}.contact .eyebrow{color:#8d5f4d}.contact-side{font-size:18px;color:#5f6366}.contact-link{font-size:11px;color:#242729;border-color:#bfc2c4}.contact-link span{color:#9c6854}.footer{background:#fff;color:#666b6e;border-top:1px solid #e0e2e3}.footer-brand{color:#242729}.footer-inner{font-size:10px;letter-spacing:.12em}
-@media(max-width:900px){.hero h1{font-size:clamp(74px,11vw,120px)}.pillar{grid-template-columns:58px 1fr 1fr 28px}.person h3{font-size:clamp(22px,2.4vw,28px)}}
-@media(max-width:650px){.navright{gap:14px}.navright a{display:none}.brandtag{font-size:9px;letter-spacing:.04em}.hero{min-height:850px}.hero h1{font-size:clamp(66px,18vw,110px);margin:33px 0 26px}.kicker{font-size:10px}.hero-tagline{font-size:23px}.hero-sub{font-size:14px}.hero-meta{font-size:9px}.hero-visual{opacity:.72}.visual-label{font-size:10px}.visual-coord{font-size:9px}.section{padding:94px 0}.section h2{font-size:clamp(45px,11.5vw,72px)}.manifesto-copy{font-size:17px}.manifesto-foot{font-size:9px}.feature-copy p{font-size:16px}.pillars-intro p,.people-intro p{font-size:16px}.pillar{grid-template-columns:34px 1fr 24px;gap:12px}.pillar p{font-size:13px}.people-intro{margin-bottom:38px}.person-name-zh{font-size:12px}.person-role{font-size:10px}.person p{font-size:13px}.contact-side{font-size:16px}.footer-inner{font-size:9px}}
+:root{
+  --paper:#faf9f5; --ink:#23231f; --soft:#55564f; --line:#d9d8cf;
+  --orange:#df5028; --accent:#b63d18; --peach:#f7ede3;
+  --serif:"Times New Roman",Times,"Songti SC","STSong","Noto Serif CJK SC",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --bar:84px; --space:clamp(74px,8vw,128px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--bar);scroll-behavior:smooth}
+body,h1,h2,h3,p{margin:0}
+body{color:var(--ink);background:var(--paper);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:0;font:inherit}
+a,button,summary,.arrow{transition:color .22s,background .22s,transform .25s}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+::selection{background:#ffc7ab;color:#201b19}
+svg,img,canvas{display:block}
+.wrap{width:min(87.5%,1340px);margin-inline:auto}
+.skip{position:fixed;left:12px;top:-100px;z-index:10;padding:10px;background:white}
+.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.tools,#language,.actions,.actions a,footer .wrap,footer a,.email,.label,.disciplines,.names,summary{display:flex;align-items:center}
+.bar,.disciplines,footer .wrap{justify-content:space-between}
+.bar{height:calc(var(--bar) - 1px);position:relative}
+.brand{font-size:21px;letter-spacing:-.055em;font-weight:650;gap:9px}
+.mark{width:35px;height:auto}
+nav{gap:clamp(28px,3.3vw,56px);position:absolute;left:50%;transform:translateX(-50%)}
+nav a,#language,.actions a,footer{font-size:15px;font-weight:500;letter-spacing:-.015em}
+nav a{padding:10px 0;position:relative}
+nav a[aria-current]::before,.label::before{content:"";display:block;background:var(--orange);width:7px;height:7px;border-radius:50%}
+nav a[aria-current]::before{position:absolute;left:-14px;top:calc(50% - 3.5px)}
+#language{gap:8px;min-height:44px;font-size:14px}
+#toggle{display:none}
+.hero{display:grid;grid-template-columns:50% 50%;align-items:center;padding-block:clamp(34px,3.8vw,68px);min-height:min(52vw,780px)}
+.intro{z-index:1;padding-block:32px;position:relative}
+.label{font:500 clamp(11px,.87vw,13px)/1.45 var(--mono);letter-spacing:.115em;text-transform:uppercase;gap:12px}
+.label::before{height:8px;width:8px}
+h1,h2,h3{font:400 1em/1.04 var(--serif);letter-spacing:-.05em}
+h1{font-size:min(8.42vw,129px);letter-spacing:-.069em;margin:.23em 0 .22em -.036em;white-space:nowrap}
+h1 em{font-weight:400;letter-spacing:-.075em;color:var(--orange);margin-left:-.02em}
+.intro p{color:#464640;font-size:clamp(20px,1.78vw,28px);max-width:21.3em;line-height:1.45;letter-spacing:-.026em;text-wrap:balance}
+.actions{gap:clamp(26px,2.7vw,48px);margin-top:clamp(32px,3.2vw,52px)}
+.actions a{gap:14px;min-height:54px}
+.primary{padding:0 25px;border-radius:40px;background:var(--ink);color:var(--paper)}
+.arrow{width:19px;height:19px}
+.primary .arrow{transform:rotate(90deg)}
+.actions .plain{gap:10px}
+.plate{width:113%;margin-left:-6.5%;position:relative;aspect-ratio:8/7;isolation:isolate}
+.guides,.orbit,.fruit,canvas{position:absolute;width:100%;height:100%;inset:0}
+.fruit{display:grid;place-items:center;transform:translate(var(--x,0),var(--y,0));transition:transform .85s cubic-bezier(.2,.65,.26,1)}
+.fruit .mark{width:54%;transform:rotate(8deg)}
+.plate.ready .mark{display:none}
+.band{border-block:1px solid var(--line)}
+.disciplines{padding:27px 0;gap:10px;font:italic clamp(20px,1.9vw,31px)/1.3 var(--serif);letter-spacing:-.022em}
+.disciplines i{position:relative;width:16px;height:2px;background:var(--orange)}
+.disciplines i::before,.disciplines i::after{content:"";position:absolute;inset:0;background:inherit;transform:rotate(60deg)}
+.disciplines i::after{transform:rotate(-60deg)}
+.block{padding-block:var(--space)}
+h2{font-size:clamp(52px,5.7vw,90px);margin-left:-.035em}
+.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,4vw,68px)}
+.fields{gap:0}
+.fields article{padding-inline:clamp(28px,3.1vw,55px)}
+.fields article:first-child{padding-left:0}
+.fields article:last-child{padding-right:0}
+.fields article+article{border-left:1px solid var(--line)}
+.study{width:72px;color:var(--orange);margin:0 0 26px -5px}
+h3{font-size:clamp(27px,2.49vw,39px);letter-spacing:-.04em;line-height:1.12}
+.columns p,.steps p,#contact p{font-size:clamp(16px,1.19vw,19px);letter-spacing:-.008em;color:var(--soft);line-height:1.65;margin-top:16px;text-wrap:pretty}
+.sequence{background:var(--peach)}
+.story{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:6%;padding-block:calc(.86 * var(--space))}
+.story h2{font-size:clamp(39px,4vw,65px);margin-top:22px}
+.steps{margin-top:38px;border-bottom:1px solid #d5c8b9}
+.steps details{border-top:1px solid #d5c8b9}
+summary{list-style:none;position:relative;padding:18px 25px 18px 0;gap:20px;font-size:20px;line-height:1.4;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after,summary::before{content:"";position:absolute;right:3px;top:50%;height:1.5px;width:14px;background:currentColor}
+summary::after{transform:rotate(90deg);transition:transform .22s}
+[open]>summary::after{transform:rotate(0)}
+.num{font:13px var(--mono);color:var(--accent);width:20px}
+.steps p{margin:-6px 24px 23px 40px}
+#diagram{width:100%;overflow:visible}
+#diagram circle{transition:transform .85s cubic-bezier(.2,.75,.25,1),fill .6s}
+.members{gap:clamp(22px,3vw,50px);align-items:start}
+.portrait{aspect-ratio:3/4;background:#f1eee7}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:55% center}
+.original-photo img{object-fit:contain}
+.names{gap:8px 13px;flex-wrap:wrap;align-items:baseline;margin:24px 0 10px}
+.names h3{font-size:clamp(25px,2.09vw,35px)}
+.person-name-zh,.person-role,.member-email,.members summary{font-size:15px}
+.person-name-zh,.person-role{color:var(--soft)}
+.member-email{margin-top:3px;overflow-wrap:anywhere}
+.member-email a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aaa9a0}
+.members details{margin-top:22px;border-block:1px solid var(--line)}
+.members summary{padding-block:15px;font-weight:500}
+.members p{font-size:16px;margin:0 0 22px}
+#contact,footer{background:var(--ink);color:var(--paper)}
+#contact .wrap{padding-block:var(--space)}
+#contact h2{margin-top:26px}
+#contact p{color:#cecfc9}
+.email{width:fit-content;gap:.48em;font-size:clamp(23px,2.6vw,44px);letter-spacing:-.04em;margin-top:36px;color:#ff946f;border-bottom:1px solid currentColor}
+.email .arrow{width:.88em;height:.88em;transform:rotate(-45deg)}
+footer .wrap{padding-block:28px;border-top:1px solid #505048}
+footer a{gap:10px}
+footer .arrow{transform:rotate(-90deg)}
+:lang(zh-Hans) .label{font-family:var(--sans);font-size:14px;letter-spacing:.08em}
+html:lang(zh-Hans) :is(h2,.fields h3,.disciplines){letter-spacing:.025em;font-style:normal;line-height:1.26}
+html:lang(zh-Hans) :is(.intro p,.columns p,.steps p){letter-spacing:.02em;line-height:1.8}
+html:lang(zh-Hans) .intro p{max-width:19em}
+@media(hover:hover){
+  nav a:hover,#language:hover,.plain:hover,summary:hover,.member-email a:hover{color:var(--accent)}
+  .primary:hover{background:var(--accent)}
+  .primary:hover .arrow{transform:translateY(3px) rotate(90deg)}
+  .plain:hover .arrow{transform:translateX(4px)}
+  footer a:hover,.email:hover{color:#ffb398}
+}
 
+@media(max-width:1000px){
+  .wrap{width:90%}
+  .actions{gap:20px}
+  .actions a{font-size:14px;gap:9px;min-height:49px}
+  .primary{padding-inline:19px}
+  .intro p{max-width:96%;font-size:19px}
+  .fields article{padding-inline:20px}
+  .disciplines i{width:12px}
+  .member-email{font-size:13px}
+  .names{display:grid;gap:6px}
+}
+@media(max-width:760px){
+  :root{--bar:68px;--space:64px}
+  .wrap{width:88%}
+  .brand{font-size:19px;gap:6px}
+  .brand .mark{width:30px}
+  .tools{gap:9px}
+  #toggle{display:grid;align-content:center;justify-content:center;gap:6px;width:44px;height:44px;margin-right:-10px}
+  #toggle i{display:block;width:22px;height:1.5px;background:currentColor}
+  #toggle[aria-expanded="true"] i:first-child{transform:translateY(3.75px) rotate(45deg)}
+  #toggle[aria-expanded="true"] i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  nav{display:none;position:absolute;top:100%;width:100vw;background:var(--paper);padding:12px 6vw 22px;gap:0;border-block:1px solid var(--line);box-shadow:0 20px 26px #30241809}
+  nav.open{display:grid}
+  nav a{font-size:18px;padding:12px 0}
+  nav a[aria-current]::before{left:auto;right:0}
+  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:clamp(42px,8vw,62px) 20px}
+  .intro{padding:0;width:100%}
+  .intro .label,.actions{justify-content:center}
+  .label{font-size:10px;gap:9px;letter-spacing:.09em}
+  h1{font-size:min(16.4vw,100px);margin:.27em 0 .24em}
+  .intro p{font-size:clamp(17px,4.6vw,21px);margin-inline:auto;max-width:min(22em,100%);line-height:1.48}
+  html:lang(zh-Hans) .intro p{max-width:min(18em,100%);line-height:1.65}
+  .actions{margin-top:25px;gap:clamp(18px,5vw,33px);flex-wrap:wrap}
+  .actions a{font-size:14px;min-height:47px;gap:8px}
+  .primary{padding-inline:18px}
+  .plate{width:min(110%,490px);margin:18px auto 0;align-self:center;flex:none}
+  .hero .plate{margin-inline:0}
+  .disciplines{padding-block:22px;flex-wrap:wrap;justify-content:center;font-size:clamp(17px,4.6vw,23px);gap:9px 3.5vw;line-height:1.4}
+  .disciplines i{width:10px;height:1.5px}
+  .disciplines i:nth-of-type(3){width:100%;background:none;height:0;margin-block:-4px}
+  .columns,.story{grid-template-columns:100%;gap:0}
+  h2{font-size:48px}
+  .fields article{padding:0;display:grid;grid-template-columns:48px 1fr;gap:0 18px;align-items:center}
+  .fields article+article{padding-top:28px;margin-top:28px;border-left:0;border-top:1px solid var(--line)}
+  .study{margin:0;width:48px}
+  .fields p{grid-column:span 2;margin-top:13px}
+  .story h2{font-size:clamp(33px,8.5vw,44px)}
+  .steps{margin-top:28px}
+  .steps p{margin-right:0}
+  #diagram{max-width:350px;margin:28px auto 0}
+  .members{gap:46px}
+  .names{display:flex;gap:12px;margin-top:18px}
+  .names h3{font-size:29px}
+  .member-email{font-size:15px}
+  .person{width:min(100%,445px);margin-inline:auto}
+  footer{font-size:13px}
+}
+@media(max-width:370px){
+  .actions{gap:14px}
+  .actions a{font-size:13px;gap:6px}
+  .primary{padding-inline:13px}
+  .arrow{width:16px}
+  .label{font-size:9px}
+  .disciplines{font-size:16px;column-gap:2.5vw}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
 
-/* Restore the peach as the signature color while keeping the stage light. */
-:root{--peach:#cf8a75;--peach-hot:#c57964}
-.mark,.kicker span,.hero-cta b,.scroll-hint i,.marquee-track b,.pillar-no,.pillar-arrow,.contact-link span{color:#c57964}
-.progress i{background:#c57964}
-.kicker span{background:#c57964}
-.hero h1 .peach-word,.section h2 em,.feature h2 em,.contact h2 em{color:#c57964}
-.halo:after{border-color:rgba(197,121,100,.22)}
-.orbit{border-color:rgba(197,121,100,.22)}
-.orbit:before{background:#c57964}
-.object svg{filter:saturate(.82) brightness(1.04) contrast(.94);opacity:1}
-.object-glow{display:block;background:#d88974;filter:blur(82px);opacity:.12;animation:none}
-.feature-visual:before{background:radial-gradient(circle,rgba(207,138,117,.12),transparent 67%)}
-.choice-orbit:after{border-color:rgba(197,121,100,.38)}
-.choice-core{background:radial-gradient(circle at 33% 28%,#fff5ef,#f2d1c6 42%,#d69b88 74%,#a86b5b);box-shadow:0 9px 34px rgba(153,92,74,.12),inset -8px -11px 18px rgba(92,48,38,.11)}
-.node.n2{background:#c57964}
-@media(prefers-reduced-motion:reduce){.object-glow{display:none}}
-
-
-/* Final direction: pure white, ink, and peach with classical geometry. */
-:root{--black:#fff;--paper:#fff;--ink:#17100e;--muted:#17100e;--peach:#d78670;--peach-hot:#c97862;--line:#efc3b6;--max:1320px}
-body{background:#fff;color:#17100e}
-.topbar{background:rgba(255,255,255,.96);color:#17100e}.nav{border-color:#f0d6ce}.brandname,.footer-brand{color:#17100e}.brandtag{color:#17100e;font-size:11px;letter-spacing:.08em}.navright a,.lang{color:#17100e}.lang{background:#fff;border-color:#e5aa99}.navright a:hover{color:#bf705c}
-.hero{background:#fff;color:#17100e}.hero:before{opacity:1;background:radial-gradient(ellipse at 75% 49%,rgba(244,205,194,.22),transparent 48%),linear-gradient(90deg,transparent 49.8%,rgba(215,134,112,.08) 50%,transparent 50.2%);background-size:auto,100% 100%;mask-image:none}.hero:after{display:none}.hero h1 .peach-word{color:#bf705c}.kicker,.hero-meta,.visual-label,.visual-coord,.scroll-hint{color:#17100e}.kicker span{background:#d78670}.hero-tagline,.hero-sub{color:#17100e}.hero-sub{font-size:16px;line-height:1.9}.hero-cta{color:#17100e;font-size:12px}.hero-cta b{color:#bf705c;border-color:#d78670}.hero-cta:hover b{background:#d78670;color:#fff}.hero-meta{font-size:11px}
-.column-art{position:absolute;z-index:0;left:8%;top:50%;width:min(58%,440px);transform:translateY(-50%);opacity:.8;animation:column-enter 1.4s cubic-bezier(.2,.7,.2,1) both}.column-art svg{width:100%;height:auto;overflow:visible}@keyframes column-enter{from{opacity:0;transform:translateY(calc(-50% + 35px))}to{opacity:.8;transform:translateY(-50%)}}
-.halo{border-color:rgba(215,134,112,.24);box-shadow:0 0 70px rgba(215,134,112,.05),inset 0 0 70px rgba(215,134,112,.035)}.halo:before{border-color:rgba(215,134,112,.16)}.halo:after{border-color:rgba(215,134,112,.3)}.orbit{border-color:rgba(197,121,100,.2);animation-duration:50s}.orbit:before{background:#d78670;box-shadow:0 0 0 4px rgba(215,134,112,.13)}.orbit.two{border-color:rgba(197,121,100,.13);animation-duration:68s}.orbit.two:before{background:#edb8a8;box-shadow:0 0 0 4px rgba(215,134,112,.1)}.object{filter:drop-shadow(0 18px 22px rgba(117,61,48,.12));animation-duration:8s}.object svg{filter:saturate(.92) brightness(1.02) contrast(.96);opacity:1}.object-glow{display:block;background:#e8a28f;filter:blur(84px);opacity:.12;animation:none}.visual-label{font-size:12px}.visual-coord,.scroll-hint{font-size:11px}.scroll-hint i{background:linear-gradient(#d78670,transparent)}
-.marquee,.section,.feature,.people-section,.contact,.footer{background:#fff;color:#17100e}.marquee{border-color:#f1d7cf}.marquee-track{color:#17100e;font-size:20px;animation-duration:45s}.marquee-track b{color:#c97862;font-size:11px}.section h2,.feature h2,.contact h2{color:#17100e}.eyebrow,.pillar-no,.pillar-arrow,.person-role,.contact .eyebrow,.contact-link span{color:#bf705c}.section h2 em,.feature h2 em,.contact h2 em{color:#bf705c}.manifesto-copy,.pillars-intro p,.people-intro p,.feature-copy p,.contact-side,.person p{color:#17100e}.manifesto-foot{color:#17100e}.manifesto-foot i{color:#bf705c;border-color:#efc3b6}.feature{min-height:230svh;border-block:1px solid #f1d7cf}.feature-sticky{position:sticky;top:0;height:100svh;min-height:700px;padding:100px 0;grid-template-columns:.9fr 1.1fr;gap:4vw}.feature-copy{max-width:600px}.feature-copy .eyebrow{color:#bf705c}.story-steps{position:relative;min-height:390px;margin-top:25px}.story-step{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);pointer-events:none}.story-step.active{opacity:1;transform:translateY(0);pointer-events:auto}.story-count{font:12px var(--sans);letter-spacing:.2em;color:#bf705c;margin-bottom:18px}.story-count span{color:#17100e}.story-step h2{font:400 clamp(48px,6.5vw,86px)/.98 var(--serif);letter-spacing:-.055em;margin:0;max-width:600px}.story-step h2 em{font-weight:400}.story-step p{font:18px/1.85 var(--serif);max-width:470px;margin:28px 0;color:#17100e}.story-rail{display:flex;gap:9px;margin-top:16px}.story-rail i{display:block;width:44px;height:2px;background:#efc3b6;transition:background .35s,width .35s}.story-rail i.is-active{width:62px;background:#c97862}.feature-visual{height:min(72vh,690px)}.feature-visual:before{background:radial-gradient(circle,rgba(232,162,143,.16),transparent 67%)}.pulse-ring{border-color:rgba(215,134,112,.3);animation-duration:7.5s}.choice-orbit{border-color:rgba(215,134,112,.28);box-shadow:inset 0 0 40px rgba(215,134,112,.06);transform:rotate(calc(var(--story-progress,0)*24deg));transition:transform .8s ease}.choice-orbit:before{border-color:rgba(215,134,112,.2)}.choice-orbit:after{border-color:rgba(197,121,100,.4)}.choice-core{background:radial-gradient(circle at 33% 28%,#fff5ef,#f4c5b5 40%,#dc987f 72%,#bd705d);box-shadow:0 8px 38px rgba(174,93,70,.18),inset -8px -11px 18px rgba(108,53,38,.1);transform:scale(calc(.9 + var(--story-progress,0)*.12));transition:transform .8s ease}.node{background:#fff;box-shadow:0 0 0 1px #d78670}.node.n2{background:#c97862}.node.n3{background:#edb8a8}.feature-caption{font-size:11px;color:#17100e}
-.pillars-intro p,.people-intro p{font-size:18px}.pillar-list{border-color:#efc3b6}.pillar{border-color:#efc3b6}.pillar p{font-size:15px;color:#17100e}.people-section{border-block:1px solid #f1d7cf}.people{gap:24px}.person{background:#fff;border:1px solid #f1d7cf;padding:13px 13px 26px;box-shadow:none}.person:hover{box-shadow:0 16px 40px rgba(191,112,92,.1);transform:translateY(-5px)}.portrait,.portrait-placeholder{background:#fff;color:#d78670}.portrait{border-bottom:1px solid #f1d7cf}.portrait-placeholder{background:radial-gradient(circle at 50% 40%,#fff 0,#fff8f5 70%,#f9e4dd 100%)}.portrait-placeholder span{font-size:10px;letter-spacing:.12em;color:#17100e}.person-name-zh{color:#17100e;font-size:14px}.person-role{font-size:12px;color:#bf705c}.person p{font-size:15px}.contact{border-top:1px solid #f1d7cf}.contact-side{font-size:18px}.contact-link{color:#17100e;border-color:#d78670;font-size:12px}.footer{border-color:#f1d7cf}.footer-inner{color:#17100e;font-size:11px}.progress i{background:#c97862;box-shadow:none}
-@media(max-width:900px){.column-art{left:0;width:59%}.feature-sticky{grid-template-columns:1fr 1fr}.story-step h2{font-size:clamp(46px,6.5vw,74px)}}
-@media(max-width:650px){.brandtag{font-size:9px}.hero{min-height:860px}.hero-visual{opacity:.94}.column-art{left:-13%;width:77%;top:55%;opacity:.62}.hero h1{font-size:clamp(68px,18vw,112px)}.hero-sub{font-size:15px}.hero-meta{font-size:10px}.section h2{font-size:clamp(45px,11.5vw,72px)}.feature{min-height:210svh}.feature-sticky{height:100svh;min-height:760px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:92px 0 35px;gap:0}.feature-copy{flex:0 0 auto}.story-steps{min-height:320px}.story-step h2{font-size:clamp(48px,11vw,68px)}.story-step p{font-size:16px;line-height:1.75;margin-top:21px}.feature-visual{height:300px;min-height:260px;width:100%;margin-top:5px}.choice-orbit{width:230px}.feature-caption{bottom:10px}.people{grid-template-columns:1fr}.person{grid-template-columns:40% 1fr}.contact-side{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.column-art{animation:none;opacity:.8}.story-step{transition:none}}
-
-
-/* Edition 06 — gallery proportions and scroll choreography */
-:root{--serif:"Baskerville","Iowan Old Style",Georgia,"Songti SC",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
-.brandtag{display:none}.brandname{font:500 17px var(--sans);letter-spacing:.18em}.nav{height:86px}.shell{width:min(1320px,calc(100% - 96px))}.navright a,.lang{font-size:14px;letter-spacing:.04em}.lang{border:0;border-left:1px solid #efc3b6;padding-left:25px}.hero{min-height:820px;height:100svh}.hero-inner{grid-template-columns:1.15fr 1fr;gap:30px}.hero-copy{padding-bottom:0}.hero h1{display:block;font:400 clamp(90px,12vw,174px)/.83 var(--serif);letter-spacing:-.07em;margin:42px 0}.lab-word{display:block!important;font:400 15px var(--sans);letter-spacing:.65em;margin:25px 0 0 7px}.hero-tagline{font-style:normal;font-size:clamp(24px,2.4vw,34px);max-width:500px}.kicker{font-size:12px;letter-spacing:.1em}.hero-sub{font-size:17px;max-width:410px;line-height:1.8}.hero-meta{position:static;margin-top:45px;font-size:12px;letter-spacing:.07em}.hero-cta{font-size:13px;letter-spacing:.08em}.hero-visual{height:74vh;min-height:480px;transform:none}.hero:before{background:none}.halo,.orbit,.visual-coord,.visual-label{display:none}.object{width:min(32vw,420px);min-width:260px;animation:none;will-change:transform;filter:drop-shadow(0 22px 24px rgba(155,76,50,.09))}.object svg{filter:saturate(.78);opacity:1}.object-glow{display:none}.hero-visual:after{content:"";position:absolute;bottom:7%;width:72%;height:65px;border-top:1px solid #efc3b6;border-bottom:1px solid #efc3b6;background:repeating-linear-gradient(90deg,transparent 0,transparent 12px,#f4d8ce 13px,transparent 14px);transform:perspective(500px) rotateX(30deg);opacity:.7}.scroll-hint{font-size:11px;right:0;bottom:0}.marquee{height:70px}.marquee-track{font:12px var(--sans);letter-spacing:.22em;animation:none;justify-content:center;width:100%}.marquee-track>span+span{display:none}.marquee-track>span{gap:25px}.section{padding:130px 0}.eyebrow{font-size:12px;letter-spacing:.12em}.section h2{font-size:clamp(48px,6vw,82px);line-height:1.08;letter-spacing:-.045em}.manifesto-copy{font-size:21px}.manifesto-foot{font-size:12px}.feature{min-height:260svh}.feature-sticky{padding:100px 0;min-height:680px}.story-steps{min-height:390px}.story-step h2{font-size:clamp(52px,6.2vw,84px)}.story-step p{font-size:20px}.feature-visual{overflow:visible}.pulse-ring{animation:none;opacity:.2;transform:scale(calc(.6 + var(--story-progress,0)*.65))}.pulse-ring:nth-child(2){transform:scale(calc(.8 + var(--story-progress,0)*.4))}.pulse-ring:nth-child(3){display:none}.choice-core{animation:none;width:38%;transform:scale(calc(.8 + var(--story-progress,0)*.55))}.choice-orbit{transform:rotate(calc(var(--story-progress,0)*110deg));transition:none}.feature-caption{font-size:12px}.pillar p{font-size:17px}.people-intro{display:grid;grid-template-columns:1.3fr 1fr;gap:60px}.people-intro h2{max-width:740px}.people-intro p{font-size:19px}.person{border:0;border-top:1px solid #efc3b6;padding:20px 0}.portrait{aspect-ratio:4/5;border:1px solid #f4d8ce}.portrait-placeholder{background:#fff}.portrait-placeholder svg{opacity:.55;width:34%}.portrait-placeholder span{font-size:12px}.person h3{font-size:30px}.person-role{font-size:13px;letter-spacing:.04em}.person p{font-size:16px}.person-meta{padding:25px 0 0}.contact h2{font-size:clamp(50px,6vw,82px);line-height:1.08}.footer-inner{font-size:12px;line-height:1.8}.brand{gap:0}
-@media(max-width:900px){.shell{width:calc(100% - 48px)}.hero h1{font-size:11vw}.hero-sub{font-size:16px}.people-intro{gap:30px}.story-step p{font-size:18px}}
-@media(max-width:650px){.shell{width:calc(100% - 40px)}.nav{height:72px}.hero{height:auto;min-height:960px}.hero-inner{padding-top:130px;display:block}.hero h1{font-size:24vw;margin:32px 0}.lab-word{font-size:12px;margin-top:20px}.hero-tagline{font-size:26px}.hero-sub{font-size:16px}.hero-meta{margin-top:25px;font-size:11px}.hero-visual{position:relative;right:auto;bottom:auto;height:390px;min-height:0;width:100%;margin-top:30px;opacity:1;transform:none}.object{width:230px;min-width:0}.hero-visual:after{bottom:0;height:35px}.scroll-hint{display:none}.marquee-track{font-size:10px;letter-spacing:.07em}.marquee-track>span{gap:12px}.marquee-track>span{font-size:0}.marquee-track>span b{font-size:10px}.marquee{display:none}.section{padding:90px 0}.manifesto-copy{font-size:18px}.feature{min-height:240svh}.feature-sticky{min-height:700px;height:100svh;padding:60px 0 30px}.story-steps{min-height:300px}.story-step h2{font-size:50px}.story-step p{font-size:17px}.feature-visual{height:260px;min-height:230px}.story-rail{margin-top:5px}.people-intro{display:block}.people-intro p{font-size:17px;margin-top:25px}.person{display:block}.portrait{aspect-ratio:4/3}.person h3{font-size:30px}.person-role{font-size:13px}.person p{font-size:16px}.pillar p{font-size:16px}.footer-inner{font-size:11px}}
-
-/* Edition 07 — drawn contours, no modeled volume. */
-.hero-visual:after{display:none}.object{width:min(31vw,390px);aspect-ratio:400/450;filter:none!important;animation:none;transform-style:flat}.object svg{filter:none!important;opacity:1}.object-glow{display:none}.peach-linework{overflow:visible}.peach-outline,.peach-fold,.peach-leaf{stroke-dasharray:1;stroke-dashoffset:0;animation:draw-contour 2.1s cubic-bezier(.2,.6,.3,1) both}.peach-fold{animation-delay:.25s}.peach-leaf{animation-delay:.5s}@keyframes draw-contour{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.choice-core{background:#fff;box-shadow:none;border:1.5px solid #d78670}.feature-visual:before{display:none}.choice-orbit{box-shadow:none}
-@media(max-width:650px){.object{width:260px}.hero-visual{height:340px}}
-@media(prefers-reduced-motion:reduce){.peach-outline,.peach-fold,.peach-leaf{animation:none}}
-
-/* Living typography and a peach contour study. */
-.marquee{display:flex;overflow:hidden}.marquee-track{width:max-content;justify-content:flex-start;animation:marquee 42s linear infinite;gap:34px}.marquee-track>span+span{display:flex}.marquee-track>span{font-size:12px;gap:28px}.marquee:hover .marquee-track{animation-play-state:paused}.peach-study{width:min(80%,390px);transform:rotate(calc(-7deg + var(--story-progress,0)*14deg)) scale(calc(.88 + var(--story-progress,0)*.15));will-change:transform}.story-peach{width:100%;height:auto;overflow:visible}.story-peach path{animation:none;stroke-dasharray:1;stroke-dashoffset:0}.story-peach .peach-fold{opacity:calc(.2 + var(--story-progress,0)*.8)}.story-peach .peach-leaf{transform-origin:53% 24%;transform:rotate(calc(var(--story-progress,0)*-7deg))}.people{align-items:start}.person .member-bio{font:16px/1.85 var(--sans);margin-top:20px;min-height:0}.portrait img{object-position:center 30%}.email{text-transform:none;letter-spacing:0;font-size:18px;overflow-wrap:anywhere}.member-email{margin-top:7px;font-size:11px;line-height:1.5;overflow-wrap:anywhere}.member-email a{color:#777;text-decoration:none;border-bottom:1px solid #d8d8d5;transition:color .2s,border-color .2s}.member-email a:hover{color:#b8755c;border-color:#b8755c}.footer-inner>span:last-child{font-size:0}.footer-inner>span:last-child:after{content:'© 2026 PEACH Lab';font-size:12px}
-@media(max-width:650px){.marquee{height:58px}.marquee-track>span{font-size:11px;gap:24px}.peach-study{width:220px}.person .member-bio{font-size:16px}.email{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.peach-study{transform:none}.story-peach .peach-leaf{transform:none}}
-
-/* Gentle repeating line drawing, with a long resting interval. */
-#peachObject .peach-outline,#peachObject .peach-fold,#peachObject .peach-leaf{animation:peach-cycle 10s ease-in-out infinite;stroke-dasharray:1;stroke-dashoffset:0}
-#peachObject .peach-fold{animation-delay:.25s}#peachObject .peach-leaf{animation-delay:.5s}
-@keyframes peach-cycle{0%{stroke-dashoffset:1;opacity:0}7%{opacity:1}32%,78%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:0;opacity:0}}
-@media(prefers-reduced-motion:reduce){#peachObject .peach-outline,#peachObject .peach-fold,#peachObject .peach-leaf{animation:none;stroke-dashoffset:0;opacity:1}}
-
-/* Preserve the supplied photograph and its full composition. */
-.person:has(.original-photo){transform:none!important;animation:none!important;transition:none!important}
-.original-photo{display:block!important;aspect-ratio:auto!important;height:auto!important;overflow:visible!important;background:#fff;transform:none!important}
-.original-photo img{display:block;width:auto!important;max-width:100%;height:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;rotate:none!important;scale:none!important;filter:none!important;animation:none!important;transition:none!important;margin:0 auto}
-
-/* A slower, stationary peach study with scroll-drawn details. */
-.feature{min-height:430svh}
-.peach-study{transform:none!important;will-change:auto}
-.story-peach .peach-outline{stroke-dasharray:1;stroke-dashoffset:calc(.22 - var(--story-progress,0)*.22);opacity:1}
-.story-peach .peach-fold{transform:none!important;opacity:clamp(.15,calc(var(--story-progress,0)*2),1)}
-.story-peach .peach-leaf{transform:none!important;opacity:clamp(.2,calc((var(--story-progress,0) - .3)*2),1)}
-.story-step{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-@media(max-width:650px){.feature{min-height:390svh}.feature-sticky{min-height:0;height:100svh;padding:28px 0;justify-content:space-evenly}.story-steps{min-height:290px}.feature-visual{min-height:0;height:28svh}.peach-study{width:min(210px,46vw)}}
-@media(prefers-reduced-motion:reduce){.story-peach path{stroke-dashoffset:0!important;opacity:1!important}}
-
-/* Consistent 3:4 member portraits at every viewport width. */
-.people .person{display:block}
-.people .portrait,.people .portrait.original-photo{display:block!important;width:100%;height:auto!important;aspect-ratio:3/4!important;overflow:hidden!important;position:relative;background:#fff}
-.people .portrait img{display:block;width:100%!important;max-width:100%;height:100%!important;object-fit:cover!important;object-position:55% center!important;transform:none!important;rotate:none!important;scale:none!important;margin:0}.people .portrait.original-photo img{display:block;width:100%!important;max-width:100%;height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;rotate:none!important;scale:none!important;margin:0}
-.people .portrait-placeholder{position:absolute;inset:0}
-.people .person-meta{padding:25px 0 0}
 </style>
+<noscript><style>
+#language,#toggle,#diagram{display:none}
+.story{grid-template-columns:1fr}
+@media(max-width:760px){
+  .bar{flex-wrap:wrap;height:auto;padding-block:10px}
+  header{position:static}
+  nav{position:static;display:flex;transform:none;width:100%;gap:18px;box-shadow:none;border:0;padding:0}
+  nav a{font-size:14px}
+  nav a[aria-current]::before{display:none}
+}
+</style></noscript>
 </head>
-<body>
-<div class="progress" aria-hidden="true"><i id="progress"></i></div>
-<header class="topbar"><div class="shell nav"><a class="brand" href="#top" aria-label="PEACH Lab"><span><span class="brandname">PEACH LAB</span><span class="brandtag" data-en="Psychology · Economics · AI · Cognition · Human Neuroscience" data-zh="心理学 · 经济学 · 人工智能 · 认知 · 人类神经科学">Psychology · Economics · AI · Cognition · Human Neuroscience</span></span></a><nav class="navright"><a href="#research" data-en="Research" data-zh="研究方向">Research</a><a href="#people" data-en="People" data-zh="成员">People</a><a href="#contact" data-en="Contact" data-zh="联系">Contact</a><button class="lang" id="language">中文</button></nav></div></header>
-<main id="top">
-<section class="hero"><div class="shell hero-inner"><div class="hero-copy"><div class="kicker"><span></span><b data-en="Interdisciplinary research · PEACH Lab" data-zh="跨学科研究 · PEACH 实验室">Interdisciplinary research · PEACH Lab</b></div><h1>PEACH<span class="lab-word">LAB</span></h1><p class="hero-tagline" data-en="Decisions Across Minds, Machines & Society" data-zh="探索人类、机器与社会中的决策机制">Decisions Across Minds, Machines & Society</p><p class="hero-sub" data-en="An interdisciplinary inquiry into how minds choose, machines learn, and societies move." data-zh="跨越认知、计算与社会科学，探索心智如何选择、机器如何学习，社会如何演进。">An interdisciplinary inquiry into how minds choose, machines learn, and societies move.</p><a class="hero-cta" href="#manifesto"><b>↓</b><span data-en="Enter the inquiry" data-zh="进入研究世界">Enter the inquiry</span></a></div>
-<div class="hero-visual" id="heroVisual" aria-label="A minimal peach contour drawing"><div class="halo"></div><div class="orbit"></div><div class="orbit two"></div><div class="object" id="peachObject"><svg class="peach-linework" viewBox="0 0 400 450" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#CC806C" stroke-linecap="round" stroke-linejoin="round"><path class="peach-outline" pathLength="1" d="M202 127C168 103 126 107 101 138C65 184 83 261 126 306C151 333 179 348 200 364C221 346 253 328 278 299C315 256 334 188 302 146C277 113 240 107 218 120" stroke-width="2.1"/><path class="peach-fold" pathLength="1" d="M202 130C179 174 186 220 204 258C215 283 215 313 204 338" stroke-width="1.5"/><path class="peach-leaf" pathLength="1" d="M203 113C207 78 241 54 285 59C279 88 250 114 214 109M215 101L269 69" stroke-width="1.7"/><path d="M202 116C197 103 192 94 183 86" stroke-width="1.7"/></g></svg></div><div class="visual-label" data-en="The anatomy of a choice" data-zh="选择的内在结构">The anatomy of a choice</div><div class="visual-coord">PEACH LAB<br>FORM / INQUIRY</div><div class="scroll-hint"><span data-en="Scroll to explore" data-zh="向下探索">Scroll to explore</span><i></i></div></div></div></section>
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>DECISION <b>✳</b> COGNITION <b>✳</b> COMPUTATION <b>✳</b> SOCIETY <b>✳</b> DECISION <b>✳</b> COGNITION <b>✳</b> COMPUTATION <b>✳</b> SOCIETY <b>✳</b></span><span>DECISION <b>✳</b> COGNITION <b>✳</b> COMPUTATION <b>✳</b> SOCIETY <b>✳</b> DECISION <b>✳</b> COGNITION <b>✳</b> COMPUTATION <b>✳</b> SOCIETY <b>✳</b></span></div></div>
-<section class="section" id="manifesto"><div class="shell"><div class="section-head"><div class="eyebrow reveal" data-en="Our point of departure" data-zh="从这里出发">Our point of departure</div><h2 class="reveal delay1" data-en="A choice is never <em>just a choice.</em>" data-zh="每一次选择，<em>都不止是选择。</em>">A choice is never <em>just a choice.</em></h2><p class="manifesto-copy reveal delay2" data-en="Beneath every decision lies a meeting point: perception and value, algorithms and uncertainty, individuals and the systems around them. We bring these perspectives into one conversation." data-zh="每个决定背后，都有多重力量交汇：感知与价值、算法与不确定性、个体与周围的社会系统。我们把这些视角放在同一张桌上讨论。">Beneath every decision lies a meeting point: perception and value, algorithms and uncertainty, individuals and the systems around them. We bring these perspectives into one conversation.</p></div><div class="manifesto-foot reveal delay3"><i>03</i><span data-en="Fields of thought / One shared inquiry" data-zh="三种学科视野 / 一个共同问题">Fields of thought / One shared inquiry</span></div></div></section>
-<section class="feature" id="inquiry"><div class="shell feature-sticky"><div class="feature-copy"><div class="eyebrow reveal" data-en="The decision sequence" data-zh="决策的过程">The decision sequence</div><div class="story-steps" aria-live="polite"><article class="story-step active" data-step="0"><div class="story-count">01 <span>/ 03</span></div><h2 data-en="Perceive<br><em>the world.</em>" data-zh="感知<br><em>所处的世界。</em>">Perceive<br><em>the world.</em></h2><p data-en="A choice begins with signals: what we notice, what we value, and what remains uncertain." data-zh="选择始于信息：我们注意到什么、重视什么，以及什么仍然未知。">A choice begins with signals: what we notice, what we value, and what remains uncertain.</p></article><article class="story-step" data-step="1"><div class="story-count">02 <span>/ 03</span></div><h2 data-en="Compare<br><em>possibilities.</em>" data-zh="比较<br><em>不同的可能。</em>">Compare<br><em>possibilities.</em></h2><p data-en="Mind and machine weigh options, learn from outcomes, and form expectations about what may happen next." data-zh="人类心智与机器评估选项、从结果中学习，并形成对下一步的预期。">Mind and machine weigh options, learn from outcomes, and form expectations about what may happen next.</p></article><article class="story-step" data-step="2"><div class="story-count">03 <span>/ 03</span></div><h2 data-en="Choose<br><em>and act.</em>" data-zh="作出选择<br><em>并付诸行动。</em>">Choose<br><em>and act.</em></h2><p data-en="Individual decisions travel outward—shaping relationships, institutions, and collective life." data-zh="个体选择会继续向外传递，影响关系、制度与共同生活。">Individual decisions travel outward—shaping relationships, institutions, and collective life.</p></article></div><div class="story-rail" aria-hidden="true"><i class="is-active"></i><i></i><i></i></div></div><div class="feature-visual" aria-hidden="true"><div class="peach-study"><svg class="story-peach" viewBox="0 0 400 450" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#CC806C" stroke-linecap="round" stroke-linejoin="round"><path class="peach-outline" pathLength="1" d="M202 127C168 103 126 107 101 138C65 184 83 261 126 306C151 333 179 348 200 364C221 346 253 328 278 299C315 256 334 188 302 146C277 113 240 107 218 120" stroke-width="2.1"/><path class="peach-fold" pathLength="1" d="M202 130C179 174 186 220 204 258C215 283 215 313 204 338" stroke-width="1.5"/><path class="peach-leaf" pathLength="1" d="M203 113C207 78 241 54 285 59C279 88 250 114 214 109M215 101L269 69" stroke-width="1.7"/><path d="M202 116C197 103 192 94 183 86" stroke-width="1.7"/></g></svg></div><div class="feature-caption" data-en="Information → belief → action" data-zh="信息 → 信念 → 行动">Information → belief → action</div></div></div></section>
-<section class="section pillars" id="research"><div class="shell"><div class="pillars-intro"><div><div class="eyebrow reveal" data-en="Three lenses" data-zh="三种研究视角">Three lenses</div><h2 class="reveal delay1" data-en="The questions<br>we follow." data-zh="我们持续追问的<br>问题。">The questions<br>we follow.</h2></div><p class="reveal delay2" data-en="Our interests span disciplines. Together they offer different ways to examine choice, intelligence, and social life." data-zh="我们的兴趣横跨多个领域。它们共同提供了理解选择、智能与社会生活的不同路径。">Our interests span disciplines. Together they offer different ways to examine choice, intelligence, and social life.</p></div><div class="pillar-list"><article class="pillar reveal"><div class="pillar-no">01</div><h3 data-en="Mind & decision" data-zh="心智与决策">Mind & decision</h3><p data-en="Decision-making, cognition, and neuroscience: how people evaluate options, learn, and act." data-zh="决策、认知与神经科学：人们如何评估选项、学习并采取行动。">Decision-making, cognition, and neuroscience: how people evaluate options, learn, and act.</p><div class="pillar-arrow">↗</div></article><article class="pillar reveal delay1"><div class="pillar-no">02</div><h3 data-en="AI & computation" data-zh="人工智能与计算">AI & computation</h3><p data-en="Artificial intelligence and computational methods for modeling choice, learning, and intelligent behavior." data-zh="以人工智能与计算方法，建模选择、学习和智能行为。">Artificial intelligence and computational methods for modeling choice, learning, and intelligent behavior.</p><div class="pillar-arrow">↗</div></article><article class="pillar reveal delay2"><div class="pillar-no">03</div><h3 data-en="Society & economics" data-zh="社会与经济">Society & economics</h3><p data-en="Economic reasoning and social context: how choices connect people, institutions, and collective life." data-zh="经济推理与社会情境：选择如何连接个体、制度与集体生活。">Economic reasoning and social context: how choices connect people, institutions, and collective life.</p><div class="pillar-arrow">↗</div></article></div></div></section>
-<section class="section people-section" id="people"><div class="shell"><div class="people-intro"><div><div class="eyebrow reveal" data-en="Researchers & principal investigators" data-zh="研究员与课题负责人">Researchers & principal investigators</div><h2 class="reveal delay1" data-en="Our people." data-zh="研究团队。">Our people.</h2></div><p class="reveal delay2" data-en="An independent research group bringing together decision science, neuroscience, computation, economics, and social inquiry." data-zh="一个独立研究团队，汇集决策科学、神经科学、计算、经济学与社会研究视角。">An independent research group bringing together decision science, neuroscience, computation, economics, and social inquiry.</p></div><div class="people"><article class="person reveal"><div class="portrait original-photo"><img src="assets/congzhu-liu-original.jpg" alt="Congzhu LIU — 刘丛竹" width="768" height="1024" loading="lazy"></div><div class="person-meta"><h3>Congzhu LIU</h3><div class="person-name-zh">刘丛竹</div><div class="member-email"><a href="mailto:congzhu.liu@outlook.com">congzhu.liu@outlook.com</a></div><div class="person-role" data-en="Senior Researcher & PI" data-zh="高级研究员 · PI">Senior Researcher &amp; PI</div><p class="member-bio" data-en="My primary research interests span decision-making, metacognition, computational cognitive neuroscience, molecular and cellular neuroscience, and neuroaesthetics. I am particularly interested in the computational principles and neurobiological mechanisms underlying valuation, information seeking, and decision-making, as well as the cognitive and neural foundations of art perception and aesthetic experience. I also have a broad interest in art history and theory, seeking to understand human cognition and behavior through interdisciplinary perspectives." data-zh="我的主要研究兴趣涵盖决策、元认知、计算认知神经科学、分子与细胞神经科学，以及神经美学。我尤其关注价值评估、信息寻求与决策背后的计算原理和神经生物学机制，以及艺术感知和审美体验的认知与神经基础。我也广泛关注艺术史与艺术理论，希望通过跨学科视角理解人类认知与行为。">My primary research interests span decision-making, metacognition, computational cognitive neuroscience, molecular and cellular neuroscience, and neuroaesthetics. I am particularly interested in the computational principles and neurobiological mechanisms underlying valuation, information seeking, and decision-making, as well as the cognitive and neural foundations of art perception and aesthetic experience. I also have a broad interest in art history and theory, seeking to understand human cognition and behavior through interdisciplinary perspectives.</p></div></article><article class="person reveal delay1"><div class="portrait"><img src="assets/guanhengjie.jpg" alt="Hengjie GUAN — 关恒杰" loading="lazy"></div><div class="person-meta"><h3>Hengjie GUAN</h3><div class="person-name-zh">关恒杰</div><div class="member-email"><a href="mailto:guanhengjie99@gmail.com">guanhengjie99@gmail.com</a></div><div class="person-role" data-en="Senior Researcher & PI" data-zh="高级研究员 · PI">Senior Researcher &amp; PI</div><p class="member-bio" data-en="My research integrates social psychology and behavioral economics, with a strong emphasis on the computational modeling of behavior. I am particularly interested in uncovering the cognitive behavioral science and neural mechanisms underlying decision-making. Currently, my work explores diverse domains to understand the computational principles of how humans navigate social and economic environments. In addition to my empirical research, I hold a personal interest in musicology and am broadly interested in understanding human cognition through interdisciplinary perspectives." data-zh="我的研究融合社会心理学与行为经济学，重点关注行为的计算建模。我尤其感兴趣于揭示决策背后的认知行为科学与神经机制。目前，我的工作探索多个领域，以理解人类在社会与经济环境中进行导航和决策的计算原理。除了实证研究之外，我个人也对音乐学感兴趣，并广泛关注如何通过跨学科视角理解人类认知。">My research integrates social psychology and behavioral economics, with a strong emphasis on the computational modeling of behavior. I am particularly interested in uncovering the cognitive behavioral science and neural mechanisms underlying decision-making. Currently, my work explores diverse domains to understand the computational principles of how humans navigate social and economic environments. In addition to my empirical research, I hold a personal interest in musicology and am broadly interested in understanding human cognition through interdisciplinary perspectives.</p></div></article><article class="person reveal delay2"><div class="portrait"><img src="assets/zhangjiayu.jpg" alt="Jiayu ZHANG — 张佳羽" loading="lazy"></div><div class="person-meta"><h3>Jiayu ZHANG</h3><div class="person-name-zh">张佳羽</div><div class="member-email"><a href="mailto:zjiayu051211@gmail.com">zjiayu051211@gmail.com</a></div><div class="person-role" data-en="Senior Researcher & PI" data-zh="高级研究员 · PI">Senior Researcher &amp; PI</div><p class="member-bio" data-en="My primary research interests and content involve analyzing and computationally modeling large-scale human memory learning data to investigate the computational mechanisms of long-term memory in the human brain. Through big-data modeling, we explore in depth how long-term memory is stored and retrieved, and how it enters and influences working memory to help us complete cognitive or memory tasks. The ability to remember large-scale learning materials is a uniquely human cognitive behavior. We focus on this process, conducting diverse research on cognitive mechanisms and computational modeling." data-zh="我的主要研究兴趣是分析大规模人类记忆学习数据并建立计算模型，以探索人脑长时记忆的计算机制。通过大数据建模，我们研究长时记忆如何存储与提取，以及它如何进入并影响工作记忆，帮助人们完成认知或记忆任务。我们关注人类记忆大规模学习材料的过程，开展认知机制与计算建模研究。">My primary research interests and content involve analyzing and computationally modeling large-scale human memory learning data to investigate the computational mechanisms of long-term memory in the human brain. Through big-data modeling, we explore in depth how long-term memory is stored and retrieved, and how it enters and influences working memory to help us complete cognitive or memory tasks. The ability to remember large-scale learning materials is a uniquely human cognitive behavior. We focus on this process, conducting diverse research on cognitive mechanisms and computational modeling.</p></div></article></div></div></section>
-<section class="contact" id="contact"><div class="shell contact-grid"><div><div class="eyebrow reveal" data-en="Continue the conversation" data-zh="让交流继续">Continue the conversation</div><h2 class="reveal delay1" data-en="Curiosity<br>moves us <em>forward.</em>" data-zh="好奇心，<br>引领我们<em>继续向前。</em>">Curiosity<br>moves us <em>forward.</em></h2></div><div class="contact-side reveal delay2"><p data-en="For collaboration, conversation, or a good question, we would be glad to hear from you." data-zh="欢迎就学术合作、研究交流或一个好问题与我们联系。">For collaboration, conversation, or a good question, we would be glad to hear from you.</p><a class="contact-link email" href="mailto:peach_lab@yeah.net">peach_lab@yeah.net <span>↗</span></a></div></div></section>
-</main><footer class="footer"><div class="shell footer-inner"><span class="footer-brand">PEACH LAB</span><span data-en="Psychology · Economics · AI · Cognition · Human Neuroscience" data-zh="心理学 · 经济学 · 人工智能 · 认知 · 人类神经科学">Psychology · Economics · AI · Cognition · Human Neuroscience</span><span>© 2026 / Liu · Guan · Zhang</span></div></footer>
+<body id="top">
+<a class="skip" href="#research" data-en="Skip to research" data-zh="跳至研究方向">Skip to research</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 42 44" aria-hidden="true">
+  <path fill="currentColor" d="M19.6 11.6Q20 1 36 1Q32 12 19.6 11.6Z"/>
+  <path fill="#fa6036" d="M21 14C7 7-2 20 4.6 31.5Q9 39 20.8 43C45 35 42.5 9.6 25.2 13.1C20 14.4 16.7 22 19.3 33C15 26 15.9 18.5 21 14Z"/>
+</svg>PEACH Lab</a>
+    <nav id="menu" aria-label="Main">
+      <a href="#top" aria-current="location" data-en="Home" data-zh="首页">Home</a>
+      <a href="#research" data-en="Research" data-zh="研究方向">Research</a>
+      <a href="#people" data-en="People" data-zh="成员">People</a>
+      <a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
+    </nav>
+    <div class="tools">
+      <button id="language" lang="zh-Hans"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12H22"/></svg><span>中文</span></button>
+      <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="intro">
+      <div class="label" data-en="Interdisciplinary research group" data-zh="跨学科研究团队">Interdisciplinary research group</div>
+      <h1 id="title">PEACH <em>Lab</em></h1>
+      <p data-en="We study how people and machines make decisions, and how those choices shape society." data-zh="我们研究人类与机器如何做出决策，以及这些选择如何塑造社会。">We study how people and machines make decisions, and how those choices shape society.</p>
+      <div class="actions">
+        <a class="primary" href="#research"><span data-en="Explore research" data-zh="探索研究方向">Explore research</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="plain" href="#people"><span data-en="Meet the team" data-zh="认识团队">Meet the team</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div class="plate" aria-hidden="true">
+      <svg viewBox="0 0 640 560" class="guides" fill="none" stroke="#b4a590" stroke-width=".85">
+        <circle cx="320" cy="282" r="249" stroke-dasharray="2 5" opacity=".68"/>
+        <path d="M47 84h14m-7-7v14m523 394h14m-7-7v14M47 485h14m-7-7v14M577 84h14m-7-7v14" stroke="#968876"/>
+        <g transform="rotate(-23 320 297)">
+          <path d="M16 297a304 109 0 0 1 608 0" stroke="#aea08d"/>
+          <circle cx="67" cy="236.5" r="4.7" fill="#25241f" stroke="none"/>
+          <circle cx="566" cy="233" r="7.6" fill="#f96437" stroke="none"/>
+        </g>
+      </svg>
+      <div class="fruit"><svg class="mark" viewBox="0 0 42 44" aria-hidden="true">
+  <path fill="currentColor" d="M19.6 11.6Q20 1 36 1Q32 12 19.6 11.6Z"/>
+  <path fill="#fa6036" d="M21 14C7 7-2 20 4.6 31.5Q9 39 20.8 43C45 35 42.5 9.6 25.2 13.1C20 14.4 16.7 22 19.3 33C15 26 15.9 18.5 21 14Z"/>
+</svg><canvas width="1280" height="1120"></canvas></div>
+      <svg viewBox="0 0 640 560" class="orbit" fill="none">
+        <g transform="rotate(-23 320 297)">
+          <path d="M16 297a304 109 0 0 0 608 0" stroke="#fffaf2" stroke-width="1.8"/>
+          <path d="M16 297a304 109 0 0 0 608 0" stroke="#927865" stroke-width=".82"/>
+          <circle cx="120" cy="379" r="7" fill="#ff673c"/>
+          <circle cx="120" cy="379" r="12" stroke="#ff673c" stroke-width=".8"/>
+          <circle cx="590" cy="347" r="4.6" fill="#26241f"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+  <div class="band">
+    <div class="wrap disciplines">
+      <span data-en="Psychology" data-zh="心理学">Psychology</span>
+      <i aria-hidden="true"></i>
+      <span data-en="Economics" data-zh="经济学">Economics</span>
+      <i aria-hidden="true"></i>
+      <span data-en="AI" data-zh="人工智能">AI</span>
+      <i aria-hidden="true"></i>
+      <span data-en="Cognition" data-zh="认知">Cognition</span>
+      <i aria-hidden="true"></i>
+      <span data-en="Human Neuroscience" data-zh="人类神经科学">Human Neuroscience</span>
+    </div>
+  </div>
+  <section class="wrap block" id="research">
+    <h2 data-en="Research" data-zh="研究方向">Research</h2>
+    <div class="columns fields">
+      <article>
+        <svg class="study" viewBox="0 0 80 72" fill="none" stroke="#272622" stroke-width="1.25" aria-hidden="true"><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(0 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(18 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(36 40 36)" stroke="currentColor"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(54 40 36)" stroke="currentColor"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(72 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(90 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(108 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(126 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(144 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(162 40 36)"/></svg>
+        <h3 data-en="Mind &amp; decision" data-zh="心智与决策">Mind &amp; decision</h3>
+        <p data-en="How do we decide which information matters? We study how the brain learns from experience and assigns value to the options we face." data-zh="面对不同选项，我们如何判断哪些信息值得关注？我们研究大脑如何从经验中学习，并评估各个选项的价值。">How do we decide which information matters? We study how the brain learns from experience and assigns value to the options we face.</p>
+      </article>
+      <article>
+        <svg class="study" viewBox="0 0 80 72" fill="none" stroke="#272622" stroke-width="1.25" aria-hidden="true"><path d="M8 27Q24 -14 40 26T72 9"/><path d="M8 31Q24 -9 40 28T72 13"/><path d="M8 35Q24 -4 40 30T72 17"/><path d="M8 39Q24 1 40 32T72 21"/><path d="M8 43Q24 6 40 34T72 25" stroke="currentColor"/><path d="M8 47Q24 11 40 36T72 29" stroke="currentColor"/><path d="M8 51Q24 16 40 38T72 33"/><path d="M8 55Q24 21 40 40T72 37"/><path d="M8 59Q24 26 40 42T72 41"/><path d="M8 63Q24 31 40 44T72 45"/></svg>
+        <h3 data-en="AI &amp; computation" data-zh="人工智能与计算">AI &amp; computation</h3>
+        <p data-en="Can a model predict what someone will choose next? We use computational models to test ideas about learning and decision-making." data-zh="模型能否预测一个人接下来的选择？我们用计算模型检验关于学习和决策机制的假设。">Can a model predict what someone will choose next? We use computational models to test ideas about learning and decision-making.</p>
+      </article>
+      <article>
+        <svg class="study" viewBox="0 0 80 72" fill="none" stroke="#272622" stroke-width="1.25" aria-hidden="true"><path d="M13 27L41 7L67 27L56 59L24 59ZM13 27H67L24 59L41 7L56 59Z"/><circle cx="13" cy="27" r="4.5" stroke="none" fill="currentColor"/><circle cx="41" cy="7" r="4.5" stroke="none" fill="#272622"/><circle cx="67" cy="27" r="4.5" stroke="none" fill="currentColor"/><circle cx="56" cy="59" r="4.5" stroke="none" fill="#272622"/><circle cx="24" cy="59" r="4.5" stroke="none" fill="currentColor"/></svg>
+        <h3 data-en="Society &amp; economics" data-zh="社会与经济">Society &amp; economics</h3>
+        <p data-en="How do other people influence what we choose? We examine how social relationships and economic incentives shape individual and collective decisions." data-zh="他人如何影响我们的选择？我们关注社会关系和经济激励如何塑造个体与群体的决策。">How do other people influence what we choose? We examine how social relationships and economic incentives shape individual and collective decisions.</p>
+      </article>
+    </div>
+  </section>
+  <section class="sequence" id="manifesto">
+    <div class="wrap story" id="inquiry">
+      <div>
+        <div class="label" data-en="The decision process" data-zh="决策过程">The decision process</div>
+        <h2 data-en="Anatomy of a choice" data-zh="一次选择的过程">Anatomy of a choice</h2>
+        <div class="steps">
+          <details name="decision" open>
+            <summary><span class="num">01</span><span data-en="Perceive" data-zh="感知">Perceive</span></summary>
+            <p data-en="What catches our attention? The signals we notice determine which options we consider." data-zh="我们注意到了什么？感知到的线索决定了哪些选项会进入考虑范围。">What catches our attention? The signals we notice determine which options we consider.</p>
+          </details>
+          <details name="decision">
+            <summary><span class="num">02</span><span data-en="Compare" data-zh="比较">Compare</span></summary>
+            <p data-en="We use past experience to weigh possible outcomes and the uncertainty that comes with each one." data-zh="我们根据以往经验，权衡每种选择可能带来的结果，以及其中的不确定性。">We use past experience to weigh possible outcomes and the uncertainty that comes with each one.</p>
+          </details>
+          <details name="decision">
+            <summary><span class="num">03</span><span data-en="Choose and act" data-zh="选择与行动">Choose and act</span></summary>
+            <p data-en="Acting on a choice changes what happens next. The outcome informs our future decisions and can affect the choices of others." data-zh="行动改变了接下来发生的事。结果会影响我们下一次的决策，也可能改变他人的选择。">Acting on a choice changes what happens next. The outcome informs our future decisions and can affect the choices of others.</p>
+          </details>
+        </div>
+      </div>
+      <svg id="diagram" viewBox="0 0 440 330" aria-hidden="true"></svg>
+    </div>
+  </section>
+  <section id="people" class="wrap block">
+    <h2 data-en="People" data-zh="研究团队">People</h2>
+    <div class="columns members">
+      <article class="person">
+        <div class="portrait original-photo"><img src="assets/congzhu-liu-original.jpg" alt="Congzhu LIU — 刘丛竹" width="768" height="1024" loading="lazy"></div>
+        <div class="names"><h3>Congzhu LIU</h3><div class="person-name-zh">刘丛竹</div></div>
+        <div class="person-role" data-en="Senior Researcher & PI" data-zh="高级研究员 · PI">Senior Researcher &amp; PI</div>
+        <div class="member-email"><a href="mailto:congzhu.liu@outlook.com">congzhu.liu@outlook.com</a></div>
+        <details>
+          <summary><span data-en="Research interests" data-zh="研究兴趣">Research interests</span></summary>
+          <p class="member-bio" data-en="My primary research interests span decision-making, metacognition, computational cognitive neuroscience, molecular and cellular neuroscience, and neuroaesthetics. I am particularly interested in the computational principles and neurobiological mechanisms underlying valuation, information seeking, and decision-making, as well as the cognitive and neural foundations of art perception and aesthetic experience. I also have a broad interest in art history and theory, seeking to understand human cognition and behavior through interdisciplinary perspectives." data-zh="我的主要研究兴趣涵盖决策、元认知、计算认知神经科学、分子与细胞神经科学，以及神经美学。我尤其关注价值评估、信息寻求与决策背后的计算原理和神经生物学机制，以及艺术感知和审美体验的认知与神经基础。我也广泛关注艺术史与艺术理论，希望通过跨学科视角理解人类认知与行为。">My primary research interests span decision-making, metacognition, computational cognitive neuroscience, molecular and cellular neuroscience, and neuroaesthetics. I am particularly interested in the computational principles and neurobiological mechanisms underlying valuation, information seeking, and decision-making, as well as the cognitive and neural foundations of art perception and aesthetic experience. I also have a broad interest in art history and theory, seeking to understand human cognition and behavior through interdisciplinary perspectives.</p>
+        </details>
+      </article>
+      <article class="person">
+        <div class="portrait"><img src="assets/guanhengjie.jpg" alt="Hengjie GUAN — 关恒杰" loading="lazy"></div>
+        <div class="names"><h3>Hengjie GUAN</h3><div class="person-name-zh">关恒杰</div></div>
+        <div class="person-role" data-en="Senior Researcher & PI" data-zh="高级研究员 · PI">Senior Researcher &amp; PI</div>
+        <div class="member-email"><a href="mailto:guanhengjie99@gmail.com">guanhengjie99@gmail.com</a></div>
+        <details>
+          <summary><span data-en="Research interests" data-zh="研究兴趣">Research interests</span></summary>
+          <p class="member-bio" data-en="My research integrates social psychology and behavioral economics, with a strong emphasis on the computational modeling of behavior. I am particularly interested in uncovering the cognitive behavioral science and neural mechanisms underlying decision-making. Currently, my work explores diverse domains to understand the computational principles of how humans navigate social and economic environments. In addition to my empirical research, I hold a personal interest in musicology and am broadly interested in understanding human cognition through interdisciplinary perspectives." data-zh="我的研究融合社会心理学与行为经济学，重点关注行为的计算建模。我尤其感兴趣于揭示决策背后的认知行为科学与神经机制。目前，我的工作探索多个领域，以理解人类在社会与经济环境中进行导航和决策的计算原理。除了实证研究之外，我个人也对音乐学感兴趣，并广泛关注如何通过跨学科视角理解人类认知。">My research integrates social psychology and behavioral economics, with a strong emphasis on the computational modeling of behavior. I am particularly interested in uncovering the cognitive behavioral science and neural mechanisms underlying decision-making. Currently, my work explores diverse domains to understand the computational principles of how humans navigate social and economic environments. In addition to my empirical research, I hold a personal interest in musicology and am broadly interested in understanding human cognition through interdisciplinary perspectives.</p>
+        </details>
+      </article>
+      <article class="person">
+        <div class="portrait"><img src="assets/zhangjiayu.jpg" alt="Jiayu ZHANG — 张佳羽" loading="lazy"></div>
+        <div class="names"><h3>Jiayu ZHANG</h3><div class="person-name-zh">张佳羽</div></div>
+        <div class="person-role" data-en="Senior Researcher & PI" data-zh="高级研究员 · PI">Senior Researcher &amp; PI</div>
+        <div class="member-email"><a href="mailto:zjiayu051211@gmail.com">zjiayu051211@gmail.com</a></div>
+        <details>
+          <summary><span data-en="Research interests" data-zh="研究兴趣">Research interests</span></summary>
+          <p class="member-bio" data-en="My primary research interests and content involve analyzing and computationally modeling large-scale human memory learning data to investigate the computational mechanisms of long-term memory in the human brain. Through big-data modeling, we explore in depth how long-term memory is stored and retrieved, and how it enters and influences working memory to help us complete cognitive or memory tasks. The ability to remember large-scale learning materials is a uniquely human cognitive behavior. We focus on this process, conducting diverse research on cognitive mechanisms and computational modeling." data-zh="我的主要研究兴趣是分析大规模人类记忆学习数据并建立计算模型，以探索人脑长时记忆的计算机制。通过大数据建模，我们研究长时记忆如何存储与提取，以及它如何进入并影响工作记忆，帮助人们完成认知或记忆任务。我们关注人类记忆大规模学习材料的过程，开展认知机制与计算建模研究。">My primary research interests and content involve analyzing and computationally modeling large-scale human memory learning data to investigate the computational mechanisms of long-term memory in the human brain. Through big-data modeling, we explore in depth how long-term memory is stored and retrieved, and how it enters and influences working memory to help us complete cognitive or memory tasks. The ability to remember large-scale learning materials is a uniquely human cognitive behavior. We focus on this process, conducting diverse research on cognitive mechanisms and computational modeling.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="wrap">
+      <div class="label" data-en="Contact" data-zh="联系方式">Contact</div>
+      <h2 data-en="Get in touch" data-zh="联系我们">Get in touch</h2>
+      <p data-en="Have a research question or a collaboration in mind? Write to us." data-zh="欢迎来信交流研究问题，或探讨合作的可能。">Have a research question or a collaboration in mind? Write to us.</p>
+      <a class="email" href="mailto:peach_lab@yeah.net">peach_lab@yeah.net<svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 PEACH Lab</span>
+    <a href="#top"><span data-en="Back to top" data-zh="回到顶部">Back to top</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</footer>
 <script>
-const lang=document.getElementById('language');let activeLang='en';lang.addEventListener('click',()=>{activeLang=activeLang==='en'?'zh':'en';document.documentElement.lang=activeLang;document.querySelectorAll('[data-en][data-zh]').forEach(el=>el.innerHTML=el.dataset[activeLang]);lang.textContent=activeLang==='en'?'中文':'EN'});
-const progress=document.getElementById('progress');const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';};addEventListener('scroll',onScroll,{passive:true});onScroll();
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-const visual=document.getElementById('heroVisual'),object=document.getElementById('peachObject');if(false&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth>650){visual.addEventListener('pointermove',e=>{const r=visual.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;object.style.transform=`translate(${x*13}px,${y*13}px) rotateY(${x*12}deg) rotateX(${-y*9}deg)`});visual.addEventListener('pointerleave',()=>object.style.transform='')}
-const storySection=document.getElementById('inquiry');const storySteps=[...document.querySelectorAll('.story-step')];const storyTicks=[...document.querySelectorAll('.story-rail i')];let storyFrame=0;function updateStory(){if(storyFrame)return;storyFrame=requestAnimationFrame(()=>{storyFrame=0;const rect=storySection.getBoundingClientRect(),span=Math.max(1,rect.height-innerHeight),progress=Math.max(0,Math.min(1,-rect.top/span)),stage=Math.min(2,Math.floor(progress*3));document.documentElement.style.setProperty('--story-progress',progress.toFixed(3));if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const hp=Math.min(1,scrollY/innerHeight);object.style.transform='translateY('+(-hp*65)+'px) rotate('+(-3+hp*6)+'deg) scale('+(1-hp*.08)+')';}storySection.dataset.stage=String(stage+1);storySteps.forEach((step,i)=>step.classList.toggle('active',i===stage));storyTicks.forEach((tick,i)=>tick.classList.toggle('is-active',i===stage));});}addEventListener('scroll',updateStory,{passive:true});addEventListener('resize',updateStory);updateStory();
+const $ = selector => document.querySelector(selector)
+const menu = $('#menu'), toggle = $('#toggle'), language = $('#language')
+function setMenu(open) {
+  toggle.setAttribute('aria-expanded', String(open))
+  menu.classList.toggle('open', open)
+}
+toggle.addEventListener('click', e => {
+  const opening = !menu.classList.contains('open')
+  setMenu(opening)
+  if (opening && !e.detail) menu.querySelector('a').focus()
+})
+document.addEventListener('click', e => {
+  if (!toggle.contains(e.target)) setMenu(false)
+})
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.classList.contains('open')) {
+    setMenu(false)
+    toggle.focus()
+  }
+})
+document.addEventListener('focusin', e => {
+  if (!$('header').contains(e.target)) setMenu(false)
+})
 
+const links = [...menu.querySelectorAll('a')]
+const targets = links.map(a => $(a.hash))
+function trackSection() {
+  const edge = Math.max($('header').offsetHeight+5,innerHeight*.27)
+  let index = 0
+  targets.forEach((section,i) => {
+    if (section.getBoundingClientRect().top <= edge) index = i
+  })
+  if (scrollY+innerHeight >= document.documentElement.scrollHeight-3) index = links.length-1
+  links.forEach((a,i) => {
+    if (i === index) a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  })
+}
+addEventListener('scroll', trackSection, {passive:true})
+addEventListener('resize', trackSection)
+addEventListener('load', trackSection)
+document.addEventListener('toggle', trackSection, true)
+
+function translate(code) {
+  const zh = code === 'zh'
+  document.documentElement.lang = zh ? 'zh-Hans' : 'en'
+  document.title = zh ? 'PEACH Lab — 人类、机器与社会中的决策' : 'PEACH Lab — Decisions Across Minds, Machines & Society'
+  document.querySelectorAll('[data-en][data-zh]').forEach(el => {
+    el.textContent = el.dataset[code]
+  })
+  language.lang = zh ? 'en' : 'zh-Hans'
+  language.querySelector('span').textContent = zh ? 'EN' : '中文'
+  toggle.setAttribute('aria-label',zh ? '导航菜单' : 'Menu')
+  menu.setAttribute('aria-label',zh ? '主导航' : 'Main')
+  trackSection()
+}
+language.addEventListener('click', () => {
+  const code = document.documentElement.lang === 'en' ? 'zh' : 'en'
+  translate(code)
+  try { localStorage.setItem('peach.language',code) } catch {}
+})
+try { if (localStorage.getItem('peach.language') === 'zh') translate('zh') } catch {}
+
+// The same points form a sensory field, two alternatives, then one selected path.
+const diagram = $('#diagram')
+const nodes = Array.from({length:420}, (_,i) => {
+  const c = document.createElementNS('http://www.w3.org/2000/svg','circle')
+  c.setAttribute('r', i%7 ? 2.35 : 3.2)
+  diagram.append(c)
+  return c
+})
+function arrange(stage) {
+  nodes.forEach((c,i) => {
+    const side = i%2 ? 1 : -1
+    const angle = i*2.399963, radius = Math.sqrt(i/nodes.length)
+    let x, y, orange
+    if(stage === 1) {
+      x = 220+side*96+radius*89*Math.cos(angle)
+      y = 165+radius*89*Math.sin(angle)
+      orange = side===1
+    } else if(stage === 2) {
+      const f = i/nodes.length
+      x = 42+f*348
+      y = 165+Math.sin(6.28*f)*52+Math.sin(angle)*120*(1-f)**1.6
+      orange = f>.43
+    } else {
+      x = 220+radius*149*Math.cos(angle)
+      y = 165+radius*149*Math.sin(angle)
+      orange = i%3===0
+    }
+    c.style.transform = 'translate('+x+'px,'+y+'px)'
+    c.style.fill = orange ? '#ed5627' : '#3b3931'
+  })
+}
+const steps = [...document.querySelectorAll('.steps details')]
+steps.forEach((item,i) => item.addEventListener('toggle', () => {
+  if (item.open) {
+    steps.forEach(other => { if (other !== item) other.open=false })
+    arrange(i)
+  } else if (!steps.some(d => d.open)) arrange(0)
+}))
+arrange(0)
+
+// A parametric peach. Each sample is projected from a deformed sphere.
+// Separate the two lobes along the suture, then pitch the stem toward the viewer.
+function specimen(dot) {
+  let seed = 37
+  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647
+  const {sin, cos, PI, exp, abs, pow} = Math
+  const jitter = () => rand()+rand()+rand()-1.5
+  const shade = ['#ffb362','#ff995a','#ff7949','#f45937','#df402b','#cb2f1c','#84251d']
+  for (let row=1; row<224; row++) {
+    const lat = PI * row/224
+    const count = Math.round(490*sin(lat)**.7)
+    for (let i=0; i<count; i++) {
+      const t = lat+jitter()*.009, a = 2*PI*(i+rand()*.42)/count+.085*sin(t*6)
+      const u = cos(t), r = sin(t), side = cos(a), face = sin(a)
+      const fold = exp(-abs(side)*10)
+      const radius = 194*r*(1+.19*u)*(1-.14*fold)
+      const x = radius*side, z = radius*face*.96
+      const y = -181*u + 62*exp(-t*t*4.4) + 13*exp(-((PI-t)**2)*15) + 12*fold*u**3
+      const yaw = -.36 + .16*u
+      const X = x*cos(yaw)+z*sin(yaw), Z = z*cos(yaw)-x*sin(yaw)
+      const Y = y*.978+Z*.208
+      const visible = Z/185 + u*.21
+      const fuzz = rand()<.135 ? rand()**3*38 : 1.15
+      let light = -.48*X/195-.57*Y/181+.66*visible
+      light += (side<0 ? .32 : -.45)*exp(-abs(side)*5) - fold*.22
+      const dark = Math.min(6,Math.max(0,Math.floor(4.67-4.7*light + jitter()*1.32 + fold*1.4)))
+      const back = visible<-.05
+      dot(316+X*.996-Y*.087+jitter()*fuzz, 317+Y*.996+X*.087+jitter()*fuzz,
+          (.47+rand()*.76)*(back ? .79 : 1)*(1-.22*light),
+          back?'#ff995a':shade[dark], (back ? .30 : .84)*(fuzz>3 ? .6 : 1))
+    }
+  }
+  // Stem and the two surfaces of a folded leaf.
+  for(let i=0;i<1150;i++){
+    const t=rand(), w=rand()
+    dot(327-19*t-30*t*t+11*w+jitter(),188-108*t+8*w+jitter(),rand()+.53,w>.5?'#bd5533':'#642f21',.75)
+  }
+  for(let i=0;i<10400;i++){
+    const t=rand(), v=rand()*2-1
+    const w=pow(sin(t*PI),1.28)*(39+6*sin(6*t))*v
+    const x=309+192*t+.53*w, y=123-72*t-12*sin(t*PI)-6*sin(2*PI*t)+w
+    const vein=sin(48*t-4*abs(v))>.88
+    if(abs(v)<.047 && rand()<.89)continue
+    dot(x+jitter()*1.7,y+jitter()*1.6,.36+rand()*.81,
+        v<0?(vein?'#bf4b2e':'#ff8345'):(vein?'#8d281d':'#d73e26'), .5+rand()*.49)
+  }
+}
+const plate = $('.plate')
+const ctx = plate.querySelector('canvas').getContext('2d')
+if (ctx) {
+  ctx.scale(2,2)
+  specimen((x,y,r,color,alpha) => {
+    ctx.fillStyle = color
+    ctx.globalAlpha = alpha
+    ctx.beginPath()
+    ctx.arc(x,y,r,0,2*Math.PI)
+    ctx.fill()
+  })
+  plate.classList.add('ready')
+}
+const motion = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)')
+plate.addEventListener('pointermove', e => {
+  if (!motion.matches) return
+  const b = plate.getBoundingClientRect()
+  plate.style.setProperty('--x', ((e.clientX-b.left)/b.width-.5)*16+'px')
+  plate.style.setProperty('--y', ((e.clientY-b.top)/b.height-.5)*14+'px')
+})
+plate.addEventListener('pointerleave', () => {
+  plate.style.removeProperty('--x')
+  plate.style.removeProperty('--y')
+})
 </script>
-</body></html>
+</body>
+</html>
