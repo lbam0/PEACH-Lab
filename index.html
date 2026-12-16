@@ -58,7 +58,7 @@ h1 em{font-weight:400;letter-spacing:-.075em;color:var(--orange);margin-left:-.0
 .primary .arrow{transform:rotate(90deg)}
 .actions .plain{gap:10px}
 .plate{width:113%;margin-left:-6.5%;position:relative;aspect-ratio:8/7;isolation:isolate}
-.guides,.orbit,.fruit,canvas{position:absolute;width:100%;height:100%;inset:0}
+.guides,.orbit,.fruit,.fruit canvas{position:absolute;width:100%;height:100%;inset:0}
 .fruit{display:grid;place-items:center;cursor:crosshair;touch-action:pan-y pinch-zoom;user-select:none;-webkit-tap-highlight-color:transparent}
 .fruit:disabled{cursor:default}
 .guides,.orbit{pointer-events:none}
@@ -85,57 +85,112 @@ h1 em{font-weight:400;letter-spacing:-.075em;color:var(--orange);margin-left:-.0
 .disciplines i{position:relative;width:16px;height:2px;background:var(--orange)}
 .disciplines i::before,.disciplines i::after{content:"";position:absolute;inset:0;background:inherit;transform:rotate(60deg)}
 .disciplines i::after{transform:rotate(-60deg)}
-.block{padding-block:var(--space)}
-h2{font-size:clamp(52px,5.7vw,90px);margin-left:-.035em}
-.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,4vw,68px)}
-.fields{gap:0}
-.fields article{padding-inline:clamp(28px,3.1vw,55px)}
-.fields article:first-child{padding-left:0}
-.fields article:last-child{padding-right:0}
-.fields article+article{border-left:1px solid var(--line)}
-.study{width:72px;color:var(--orange);margin:0 0 26px -5px}
-h3{font-size:clamp(27px,2.49vw,39px);letter-spacing:-.04em;line-height:1.12}
-.columns p,.steps p,#contact p{font-size:clamp(16px,1.19vw,19px);letter-spacing:-.008em;color:var(--soft);line-height:1.65;margin-top:16px;text-wrap:pretty}
-.sequence{background:var(--peach)}
-.story{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:6%;padding-block:calc(.86 * var(--space))}
-.story h2{font-size:clamp(39px,4vw,65px);margin-top:22px}
-.steps{margin-top:38px;border-bottom:1px solid #d5c8b9}
-.steps details{border-top:1px solid #d5c8b9}
-summary{list-style:none;position:relative;padding:18px 25px 18px 0;gap:20px;font-size:20px;line-height:1.4;letter-spacing:-.02em}
-summary::-webkit-details-marker{display:none}
-summary::after,summary::before{content:"";position:absolute;right:3px;top:50%;height:1.5px;width:14px;background:currentColor}
-summary::after{transform:rotate(90deg);transition:transform .22s}
-[open]>summary::after{transform:rotate(0)}
-.num{font:13px var(--mono);color:var(--accent);width:20px}
-.steps p{margin:-6px 24px 23px 40px}
-#diagram{width:100%;overflow:visible}
-#diagram circle{transition:transform .85s cubic-bezier(.2,.75,.25,1),fill .6s}
-.members{gap:clamp(22px,3vw,50px);align-items:start}
-.portrait{aspect-ratio:3/4;background:#f1eee7}
+/* The research atlas */
+.night{background:#191a19;color:#faf7ef;--line:#454540}
+.night :focus-visible{outline-color:#ff9763}
+h2{font-size:clamp(62px,7vw,110px);line-height:1;letter-spacing:-.062em;margin-left:-.035em}
+h2 em{color:var(--orange);letter-spacing:-.065em}
+.night h2 em{color:#ff8b57}
+.count,.instrument figcaption{font:12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.count{color:var(--accent)}
+.atlas{display:grid;grid-template-columns:44% 52%;grid-template-rows:auto auto;align-content:center;column-gap:4%;padding-block:clamp(74px,7.2vw,114px)}
+.atlas h2{align-self:end;margin-bottom:clamp(32px,4.3vw,70px)}
+.subject{border-top:1px solid var(--line)}
+.subject:last-child{border-bottom:1px solid var(--line)}
+.subject-switch{display:grid;align-items:center;grid-template-columns:2.6rem 1fr 22px;text-align:left;width:100%;padding:clamp(19px,1.85vw,32px) 0;color:#b7b5ad;font:400 clamp(27px,2.9vw,46px)/1.15 var(--serif);letter-spacing:-.035em}
+.subject-switch .count{color:#999991}
+.subject-switch .arrow{justify-self:end;transform:rotate(-45deg);transition:transform .45s}
+.subject-switch:is(:hover,[aria-expanded=true]){color:#fffaf4}
+.subject-switch[aria-expanded=true] :is(.arrow,.count){color:#ff895a}
+.subject-switch[aria-expanded=true] .arrow{transform:none}
+.question{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.3,1),opacity .42s}
+.question>div{min-height:0;overflow:hidden}
+.question p{padding:0 24px 30px 2.6rem;color:#cccbc4;font-size:clamp(16px,1.24vw,20px);line-height:1.65;max-width:32em;text-wrap:pretty}
+.question[aria-hidden=true]{grid-template-rows:0fr;opacity:0}
+.instrument{grid-area:1/2/3/3;margin:0;align-self:center}
+.plate-view{position:relative;aspect-ratio:720/640;perspective:960px}
+.plate-view>*{width:100%;height:100%;position:absolute;inset:0}
+.exhibit>canvas{position:absolute;inset:0;width:100%;height:100%}
+.exhibit{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s cubic-bezier(.15,.58,.3,1)}
+.instrument figcaption{color:#d6af94;text-align:center;font-size:11px;letter-spacing:.16em;margin-top:18px}
+/* A walk home */
+.study-wrap,#people{padding-block:var(--space)}
+.study-heading{display:flex;align-items:end;justify-content:space-between;gap:32px}
+.study-heading h2{font-size:clamp(49px,5.8vw,88px);text-wrap:balance}
+.example{font-size:clamp(16px,1.25vw,20px);line-height:1.4;max-width:44%}
+.routes{display:flex;gap:20px;margin-top:10px;flex-wrap:wrap}
+.routes button{display:flex;align-items:center;gap:9px;min-height:40px;color:var(--soft);font-size:15px;border-bottom:1px solid transparent}
+.routes button::before{content:'';width:9px;height:9px;border:1px solid #9c988f;border-radius:50%}
+.routes button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.routes button[aria-pressed=true]::before{background:var(--orange);border-color:var(--orange)}
+#stream{display:block;position:relative;width:100%;height:auto;margin-block:clamp(28px,3.2vw,50px);pointer-events:none}
+.stages,.members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,54px)}
+.stages article{border-top:1px solid var(--line);padding-top:23px}
+.stages article:hover{border-color:#ed7847}
+.stages h3{display:flex;align-items:center;gap:16px;font-size:clamp(25px,2.45vw,37px);letter-spacing:-.04em}
+.stages p,.member-bio,.contact-copy p{margin-top:16px;line-height:1.68;color:var(--soft);font-size:clamp(16px,1.16vw,18px);text-wrap:pretty}
+/* People */
+#people{border-top:1px solid var(--line)}
+.members{margin-top:clamp(40px,4.4vw,76px);gap:clamp(20px,2.3vw,44px)}
+.person{position:relative;display:flex;flex-direction:column;min-width:0}
+.portrait{width:100%;aspect-ratio:3/4;overflow:hidden;background:#edeae2}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:55% center}
 .original-photo img{object-fit:contain}
-.names{gap:8px 13px;flex-wrap:wrap;align-items:baseline;margin:24px 0 10px}
-.names h3{font-size:clamp(25px,2.09vw,35px)}
-.person-name-zh,.person-role,.member-email,.members summary{font-size:15px}
-.person-name-zh,.person-role{color:var(--soft)}
-.member-email{margin-top:3px;overflow-wrap:anywhere}
-.member-email a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aaa9a0}
-.members details{margin-top:22px;border-block:1px solid var(--line)}
-.members summary{padding-block:15px;font-weight:500}
-.members p{font-size:16px;margin:0 0 22px}
-#contact,footer{background:var(--ink);color:var(--paper)}
-#contact .wrap{padding-block:var(--space)}
-#contact h2{margin-top:26px}
-#contact p{color:#cecfc9}
-.email{width:fit-content;gap:.48em;font-size:clamp(23px,2.6vw,44px);letter-spacing:-.04em;margin-top:36px;color:#ff946f;border-bottom:1px solid currentColor}
-.email .arrow{width:.88em;height:.88em;transform:rotate(-45deg)}
-footer .wrap{padding-block:28px;border-top:1px solid #505048}
-footer a{gap:10px}
+.names{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px 14px;margin-top:26px}
+.names h3{font-size:clamp(26px,2.5vw,40px);letter-spacing:-.045em;line-height:1.12}
+.person-name-zh{font-size:16px;letter-spacing:.06em}
+.person-role{margin-top:10px;color:var(--accent);font-size:14px}
+.topics{font-size:16px;line-height:1.48;margin:8px 0 24px;text-wrap:pretty;color:var(--soft)}
+.person-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:0 15px;justify-content:space-between;margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.profile-link{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:500}
+.profile-link::before{content:'';position:absolute;inset:0}
+.profile-link .arrow{width:16px;transform:rotate(-45deg)}
+.profile-link:focus-visible::before{outline:2px solid var(--accent);outline-offset:4px}
+.member-email{font-size:14px;position:relative;z-index:1;overflow-wrap:anywhere}
+.member-email a{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b8b4aa}
+.person:is(:focus-within,:hover) .profile-link,.member-email a:hover{color:var(--accent)}
+.person:is(:focus-within,:hover) .arrow{transform:translate(2px,-2px) rotate(-45deg)}
+#profile{background:var(--paper);color:var(--ink);width:min(91vw,1060px);max-width:none;max-height:90svh;border:0;padding:0;overscroll-behavior:contain}
+#profile::backdrop{background:#12120fba;backdrop-filter:blur(8px)}
+html:has(#profile[open]){overflow:hidden}
+.spread{display:grid;grid-template-columns:41% minmax(0,1fr);align-items:center}
+.reader{padding:clamp(22px,3vw,50px)}
+.reader-bar{display:flex;gap:10px;align-items:center}
+.reader-bar form{margin-left:auto}
+.reader-bar button,#copy{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%}
+.reader-bar button:hover{border-color:var(--accent);color:var(--accent)}
+.prev svg{transform:rotate(180deg)}
+.reader-body .names{margin-top:30px}
+.reader-body .names h3{font-size:clamp(32px,3.5vw,52px)}
+.reader-body .member-email{margin-top:18px;font-size:16px}
+.member-bio{font-size:16px}
+.profile-image .portrait{height:auto}
+.js-profiles .fallback,html:not(.js-profiles) .profile-link{display:none}
+.fallback{margin-top:12px}
+/* Contact */
+#contact{overflow:hidden}
+.reach{position:relative;padding-block:clamp(96px,10.6vw,168px)}
+.contact-copy{position:relative;z-index:1;width:54%}
+.contact-copy p{color:#d6d2ca;font-size:clamp(17px,1.45vw,23px);max-width:26em;margin-top:26px}
+.mail-line{position:relative;display:flex;align-items:center;gap:20px;margin-top:38px}
+.email{width:fit-content;gap:.5em;font-size:clamp(21px,2.2vw,35px);letter-spacing:-.034em;padding-bottom:3px;color:#ff9a72;border-bottom:1px solid}
+.email .arrow{width:.85em;height:.85em;transform:rotate(-45deg)}
+.email:hover .arrow{transform:translate(3px,-3px) rotate(-45deg)}
+#copy[hidden]{display:none}
+#copy:hover{color:#ff9a72;border-color:currentColor}
+#copied{position:absolute;top:calc(100% + 10px);color:#ffac85;font-size:14px}
+.imprint{position:absolute;width:58%;right:-9%;top:53%;transform:translateY(-50%);pointer-events:none}
+.imprint svg{width:100%;height:auto;overflow:visible}
+footer .wrap{padding-block:30px;border-top:1px solid var(--line);gap:20px}
+footer .wrap>span{font-size:13px;color:#aaa99f}
+footer .back{gap:10px}
+footer .back:hover{color:#ffa67d}
 footer .arrow{transform:rotate(-90deg)}
-:lang(zh-Hans) .label{font-family:var(--sans);font-size:14px;letter-spacing:.08em}
-html:lang(zh-Hans) :is(h2,.fields h3,.disciplines){letter-spacing:.025em;font-style:normal;line-height:1.26}
-html:lang(zh-Hans) :is(.intro p,.columns p,.steps p){letter-spacing:.02em;line-height:1.8}
-html:lang(zh-Hans) .intro p{max-width:19em}
+html:lang(zh-Hans) :is(h2,.subject-switch,.stages h3){letter-spacing:.02em;line-height:1.28}
+html:lang(zh-Hans) h2 em{font-style:normal;letter-spacing:.02em}
+html:lang(zh-Hans) :is(.question p,.stages p,.topics,.member-bio){line-height:1.85}
+html:lang(zh-Hans) .intro p{max-width:19em;letter-spacing:.02em;line-height:1.8}
+html:lang(zh-Hans) .label{font:14px/1.4 var(--sans);letter-spacing:.08em}
 @media(hover:hover){
   nav a:hover,#language:hover,.plain:hover,summary:hover,.member-email a:hover{color:var(--accent)}
   .primary:hover{background:var(--accent)}
@@ -150,10 +205,7 @@ html:lang(zh-Hans) .intro p{max-width:19em}
   .actions a{font-size:14px;gap:9px;min-height:49px}
   .primary{padding-inline:19px}
   .intro p{max-width:96%;font-size:19px}
-  .fields article{padding-inline:20px}
   .disciplines i{width:12px}
-  .member-email{font-size:13px}
-  .names{display:grid;gap:6px}
 }
 @media(max-width:760px){
   :root{--bar:68px;--space:64px}
@@ -184,21 +236,6 @@ html:lang(zh-Hans) .intro p{max-width:19em}
   .disciplines{padding-block:22px;flex-wrap:wrap;justify-content:center;font-size:clamp(17px,4.6vw,23px);gap:9px 3.5vw;line-height:1.4}
   .disciplines i{width:10px;height:1.5px}
   .disciplines i:nth-of-type(3){width:100%;background:none;height:0;margin-block:-4px}
-  .columns,.story{grid-template-columns:100%;gap:0}
-  h2{font-size:48px}
-  .fields article{padding:0;display:grid;grid-template-columns:48px 1fr;gap:0 18px;align-items:center}
-  .fields article+article{padding-top:28px;margin-top:28px;border-left:0;border-top:1px solid var(--line)}
-  .study{margin:0;width:48px}
-  .fields p{grid-column:span 2;margin-top:13px}
-  .story h2{font-size:clamp(33px,8.5vw,44px)}
-  .steps{margin-top:28px}
-  .steps p{margin-right:0}
-  #diagram{max-width:350px;margin:28px auto 0}
-  .members{gap:46px}
-  .names{display:flex;gap:12px;margin-top:18px}
-  .names h3{font-size:29px}
-  .member-email{font-size:15px}
-  .person{width:min(100%,445px);margin-inline:auto}
   footer{font-size:13px}
 }
 @media(max-width:370px){
@@ -214,10 +251,85 @@ html:lang(zh-Hans) .intro p{max-width:19em}
   *,*::before,*::after{transition:none!important}
 }
 
+@media(max-width:1040px){
+  .atlas{grid-template-columns:48% 50%;column-gap:2%}
+  .subject-switch{grid-template-columns:2rem 1fr 20px}
+  .question p{padding-left:2rem}
+  .member-email{font-size:13px}
+  .person-bottom{flex-direction:column;align-items:start}
+  .members .names{display:grid}
+  .study-heading{align-items:start}
+  .example{max-width:47%}
+  .routes{gap:5px 15px}
+  .routes button{font-size:14px}
+  .profile-image{align-self:start;position:sticky;top:0}
+}
+@media(max-width:760px){
+  h2,.study-heading h2{font-size:clamp(48px,11.8vw,74px)}
+  .atlas{grid-template-columns:100%;grid-template-rows:auto auto auto;padding-block:55px}
+  .atlas h2{margin:0}
+  .instrument{grid-area:2/1;margin:20px auto 26px;width:min(100%,390px)}
+  .instrument figcaption{font-size:10px;margin-top:6px}
+  .subject-switch{font-size:clamp(24px,5.85vw,34px)}
+  .question p{font-size:16px;padding:0 0 22px 2rem}
+  .study-heading{display:block}
+  .example{max-width:none;margin-top:24px}
+  .routes{gap:4px 17px;margin-top:6px}
+  .routes button{font-size:14px;gap:6px}
+  #stream{height:clamp(142px,31vw,225px);margin:26px 0}
+  .stages{grid-template-columns:100%;gap:22px}
+  .stages article{padding:19px 0 0}
+  .stages p{margin:10px 0 0 32px}
+  .members{grid-template-columns:repeat(3, minmax(0,1fr));gap:12px}
+  .members .names h3{font-size:22px}
+  .members .topics{font-size:15px}
+  .members .person-role,.members .member-email{font-size:12px}
+  .spread{display:block;position:relative}
+  .reader{padding:0 24px 25px}
+  .reader-bar{position:absolute;top:15px;left:20px;right:20px}
+  .reader-body .names{margin-top:22px}
+  .profile-image{position:static;padding-top:72px}
+  .profile-image .portrait{width:min(60%,220px);margin:auto}
+  .reach{padding-block:70px 0}
+  .contact-copy{width:100%}
+  .contact-copy p{margin-top:16px}
+  .mail-line{margin-top:26px;gap:14px}
+  .imprint{position:relative;inset:auto;transform:none;width:min(116%,550px);margin:38px auto -15%;left:50%;translate:-50%}
+  footer .wrap{display:grid;grid-template-columns:1fr auto;gap:15px}
+  footer .back{grid-area:1/2;font-size:14px}
+}
+@media(max-width:650px){
+  .members{grid-template-columns:100%;gap:42px}
+  .person{width:min(100%,420px);margin:auto}
+  .members .names{display:flex;margin-top:20px}
+  .members .names h3{font-size:30px}
+  .members .person-role,.members .member-email{font-size:14px}
+  .person-bottom{flex-direction:row;align-items:center}
+  .topics{margin-bottom:18px}
+}
+@media(max-width:375px){
+  .routes{gap:6px 12px}
+  .routes button{font-size:13px}
+  .subject-switch{font-size:22px}
+  .mail-line{gap:10px}
+  .email{font-size:19px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .art-arrive{animation:plate-turn 1.1s cubic-bezier(.19,.74,.21,1)}
+  @keyframes plate-turn{from{opacity:.12;transform:scale(.78) rotate(-23deg);filter:blur(8px)}}
+  .entering{opacity:0;transform:translateY(28px)}
+  .entering:focus-within{opacity:1;transform:none}
+  .arrived{transition:opacity .78s ease var(--lag,0s),transform .95s cubic-bezier(.25,.8,.32,1) var(--lag,0s)}
+  .person .portrait{clip-path:inset(0);transition:clip-path 1s cubic-bezier(.2,.7,.2,1) var(--lag,0s)}
+  .person.entering .portrait{clip-path:inset(0 0 48% 0)}
+  #profile[open]{animation:lift-in .4s ease}
+  .reader-body,.profile-image{animation:lift-in .45s ease}
+}
 </style>
 <noscript><style>
-#language,#toggle,#diagram{display:none}
-.story{grid-template-columns:1fr}
+#language,#toggle,.instrument,#stream,.routes{display:none}
+.atlas{display:block}
+.question[aria-hidden=true]{grid-template-rows:1fr;opacity:1}
 @media(max-width:760px){
   .bar{flex-wrap:wrap;height:auto;padding-block:10px}
   header{position:static}
@@ -303,97 +415,146 @@ html:lang(zh-Hans) .intro p{max-width:19em}
       <span data-en="Human Neuroscience" data-zh="人类神经科学">Human Neuroscience</span>
     </div>
   </div>
-  <section class="wrap block" id="research">
-    <h2 data-en="Research" data-zh="研究方向">Research</h2>
-    <div class="columns fields">
-      <article>
-        <svg class="study" viewBox="0 0 80 72" fill="none" stroke="#272622" stroke-width="1.25" aria-hidden="true"><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(0 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(18 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(36 40 36)" stroke="currentColor"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(54 40 36)" stroke="currentColor"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(72 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(90 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(108 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(126 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(144 40 36)"/><ellipse cx="40" cy="36" rx="30" ry="13" transform="rotate(162 40 36)"/></svg>
-        <h3 data-en="Mind &amp; decision" data-zh="心智与决策">Mind &amp; decision</h3>
-        <p data-en="How do we decide which information matters? We study how the brain learns from experience and assigns value to the options we face." data-zh="面对不同选项，我们如何判断哪些信息值得关注？我们研究大脑如何从经验中学习，并评估各个选项的价值。">How do we decide which information matters? We study how the brain learns from experience and assigns value to the options we face.</p>
-      </article>
-      <article>
-        <svg class="study" viewBox="0 0 80 72" fill="none" stroke="#272622" stroke-width="1.25" aria-hidden="true"><path d="M8 27Q24 -14 40 26T72 9"/><path d="M8 31Q24 -9 40 28T72 13"/><path d="M8 35Q24 -4 40 30T72 17"/><path d="M8 39Q24 1 40 32T72 21"/><path d="M8 43Q24 6 40 34T72 25" stroke="currentColor"/><path d="M8 47Q24 11 40 36T72 29" stroke="currentColor"/><path d="M8 51Q24 16 40 38T72 33"/><path d="M8 55Q24 21 40 40T72 37"/><path d="M8 59Q24 26 40 42T72 41"/><path d="M8 63Q24 31 40 44T72 45"/></svg>
-        <h3 data-en="AI &amp; computation" data-zh="人工智能与计算">AI &amp; computation</h3>
-        <p data-en="Can a model predict what someone will choose next? We use computational models to test ideas about learning and decision-making." data-zh="模型能否预测一个人接下来的选择？我们用计算模型检验关于学习和决策机制的假设。">Can a model predict what someone will choose next? We use computational models to test ideas about learning and decision-making.</p>
-      </article>
-      <article>
-        <svg class="study" viewBox="0 0 80 72" fill="none" stroke="#272622" stroke-width="1.25" aria-hidden="true"><path d="M13 27L41 7L67 27L56 59L24 59ZM13 27H67L24 59L41 7L56 59Z"/><circle cx="13" cy="27" r="4.5" stroke="none" fill="currentColor"/><circle cx="41" cy="7" r="4.5" stroke="none" fill="#272622"/><circle cx="67" cy="27" r="4.5" stroke="none" fill="currentColor"/><circle cx="56" cy="59" r="4.5" stroke="none" fill="#272622"/><circle cx="24" cy="59" r="4.5" stroke="none" fill="currentColor"/></svg>
-        <h3 data-en="Society &amp; economics" data-zh="社会与经济">Society &amp; economics</h3>
-        <p data-en="How do other people influence what we choose? We examine how social relationships and economic incentives shape individual and collective decisions." data-zh="他人如何影响我们的选择？我们关注社会关系和经济激励如何塑造个体与群体的决策。">How do other people influence what we choose? We examine how social relationships and economic incentives shape individual and collective decisions.</p>
-      </article>
+  <section id="research" class="night">
+    <div class="wrap atlas">
+      <h2><span data-en="Research" data-zh="研究方向">Research</span><em>.</em></h2>
+      <div class="subjects">
+        <article class="subject">
+          <h3><button class="subject-switch" type="button" id="subject-0" aria-expanded="true" aria-controls="question-0">
+            <span class="count">01</span><span data-en="Mind &amp; decision" data-zh="心智与决策">Mind &amp; decision</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button></h3>
+          <div class="question" aria-hidden="false" id="question-0" aria-labelledby="subject-0"><div><p data-en="How do we decide which information matters? We study how the brain learns from experience and assigns value to the options we face." data-zh="面对不同选项，我们如何判断哪些信息值得关注？我们研究大脑如何从经验中学习，并评估各个选项的价值。">How do we decide which information matters? We study how the brain learns from experience and assigns value to the options we face.</p></div></div>
+        </article>
+        <article class="subject">
+          <h3><button class="subject-switch" type="button" id="subject-1" aria-expanded="false" aria-controls="question-1">
+            <span class="count">02</span><span data-en="AI &amp; computation" data-zh="人工智能与计算">AI &amp; computation</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button></h3>
+          <div class="question" aria-hidden="true" id="question-1" aria-labelledby="subject-1"><div><p data-en="Can a model predict what someone will choose next? We use computational models to test ideas about learning and decision-making." data-zh="模型能否预测一个人接下来的选择？我们用计算模型检验关于学习和决策机制的假设。">Can a model predict what someone will choose next? We use computational models to test ideas about learning and decision-making.</p></div></div>
+        </article>
+        <article class="subject">
+          <h3><button class="subject-switch" type="button" id="subject-2" aria-expanded="false" aria-controls="question-2">
+            <span class="count">03</span><span data-en="Society &amp; economics" data-zh="社会与经济">Society &amp; economics</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button></h3>
+          <div class="question" aria-hidden="true" id="question-2" aria-labelledby="subject-2"><div><p data-en="How do other people influence what we choose? We examine how social relationships and economic incentives shape individual and collective decisions." data-zh="他人如何影响我们的选择？我们关注社会关系和经济激励如何塑造个体与群体的决策。">How do other people influence what we choose? We examine how social relationships and economic incentives shape individual and collective decisions.</p></div></div>
+        </article>
+      </div>
+      <figure class="instrument" aria-hidden="true">
+        <div class="plate-view">
+          <div class="exhibit"><canvas id="plate-art" width="1260" height="1120"></canvas><canvas id="signal" width="1080" height="960"></canvas></div>
+          <svg class="ticks" viewBox="0 0 720 640" fill="none" stroke="#f6ad84" stroke-width="1">
+            <circle cx="360" cy="320" r="300" stroke-dasharray="1 7" opacity=".48"/>
+            <path d="M360 9v21m0 580v21M49 320h21m580 0h21M60 20h16m-8-8v16m576-8h16m-8-8v16M60 620h16m-8-8v16m576-8h16m-8-8v16" opacity=".8"/>
+          </svg>
+        </div>
+        <figcaption><span data-en="Fig. 01 &nbsp; / &nbsp; Perception" data-zh="图 01 &nbsp; / &nbsp; 感知">Fig. 01 &nbsp; / &nbsp; Perception</span><span hidden data-en="Fig. 02 &nbsp; / &nbsp; Computation" data-zh="图 02 &nbsp; / &nbsp; 计算">Fig. 02 &nbsp; / &nbsp; Computation</span><span hidden data-en="Fig. 03 &nbsp; / &nbsp; Social networks" data-zh="图 03 &nbsp; / &nbsp; 社会网络">Fig. 03 &nbsp; / &nbsp; Social networks</span></figcaption>
+      </figure>
     </div>
   </section>
-  <section class="sequence" id="manifesto">
-    <div class="wrap story" id="inquiry">
-      <div>
-        <div class="label" data-en="The decision process" data-zh="决策过程">The decision process</div>
-        <h2 data-en="Anatomy of a choice" data-zh="一次选择的过程">Anatomy of a choice</h2>
-        <div class="steps">
-          <details name="decision" open>
-            <summary><span class="num">01</span><span data-en="Perceive" data-zh="感知">Perceive</span></summary>
-            <p data-en="What catches our attention? The signals we notice determine which options we consider." data-zh="我们注意到了什么？感知到的线索决定了哪些选项会进入考虑范围。">What catches our attention? The signals we notice determine which options we consider.</p>
-          </details>
-          <details name="decision">
-            <summary><span class="num">02</span><span data-en="Compare" data-zh="比较">Compare</span></summary>
-            <p data-en="We use past experience to weigh possible outcomes and the uncertainty that comes with each one." data-zh="我们根据以往经验，权衡每种选择可能带来的结果，以及其中的不确定性。">We use past experience to weigh possible outcomes and the uncertainty that comes with each one.</p>
-          </details>
-          <details name="decision">
-            <summary><span class="num">03</span><span data-en="Choose and act" data-zh="选择与行动">Choose and act</span></summary>
-            <p data-en="Acting on a choice changes what happens next. The outcome informs our future decisions and can affect the choices of others." data-zh="行动改变了接下来发生的事。结果会影响我们下一次的决策，也可能改变他人的选择。">Acting on a choice changes what happens next. The outcome informs our future decisions and can affect the choices of others.</p>
-          </details>
+  <section id="manifesto">
+    <div class="wrap study-wrap" id="inquiry">
+      <div class="study-heading">
+        <h2><span data-en="Anatomy of a " data-zh="一次">Anatomy of a </span><em><span data-en="choice." data-zh="选择">choice.</span></em></h2>
+        <div class="example">
+          <p id="route-prompt" data-en="On your way home, which route would you take?" data-zh="回家的路上，你会选哪条路？">On your way home, which route would you take?</p>
+          <div class="routes" role="group" aria-labelledby="route-prompt">
+            <button type="button" aria-pressed="true"><span data-en="The familiar route" data-zh="熟悉的路">The familiar route</span></button>
+            <button type="button" aria-pressed="false"><span data-en="A possible shortcut" data-zh="可能更快的近路">A possible shortcut</span></button>
+          </div>
         </div>
       </div>
-      <svg id="diagram" viewBox="0 0 440 330" aria-hidden="true"></svg>
+      <canvas id="stream" width="2160" height="530" aria-hidden="true"></canvas>
+      <div class="stages">
+        <article><h3><span class="count">01</span><span data-en="Perceive" data-zh="感知">Perceive</span></h3>
+          <p data-en="You spot a side street. A sign points toward home, but you can’t see where the road bends." data-zh="你注意到一条小路。路牌指向家的方向，但转弯后是什么样，你看不见。">You spot a side street. A sign points toward home, but you can’t see where the road bends.</p></article>
+        <article><h3><span class="count">02</span><span data-en="Compare" data-zh="比较">Compare</span></h3>
+          <p data-en="You know how long the usual walk takes. Is the time you might save worth the risk of a detour?" data-zh="走熟路需要多久，你心里有数。为了可能省下的几分钟，值得冒绕远的风险吗？">You know how long the usual walk takes. Is the time you might save worth the risk of a detour?</p></article>
+        <article><h3><span class="count">03</span><span data-en="Choose and act" data-zh="选择与行动">Choose and act</span></h3>
+          <div aria-live="polite">
+            <p data-en="You stay on the familiar route. You know when you’ll get home, but the shortcut remains a question." data-zh="你沿着熟路走，对到家的时间更有把握。那条小路究竟能不能节省时间，依然是个未知数。">You stay on the familiar route. You know when you’ll get home, but the shortcut remains a question.</p>
+            <p hidden data-en="You try the side street. Once you arrive, you’ll know how long it took and can use that information tomorrow." data-zh="你拐进了小路。到家时，你就知道这次走了多久，明天再选时也就多了一条线索。">You try the side street. Once you arrive, you’ll know how long it took and can use that information tomorrow.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
-  <section id="people" class="wrap block">
-    <h2 data-en="People" data-zh="研究团队">People</h2>
-    <div class="columns members">
+  <section id="people" class="wrap">
+    <h2><span data-en="Our " data-zh="研究">Our </span><em><span data-en="people." data-zh="团队">people.</span></em></h2>
+    <div class="members">
       <article class="person">
         <div class="portrait original-photo"><img src="assets/congzhu-liu-original.jpg" alt="Congzhu LIU — 刘丛竹" width="768" height="1024" loading="lazy"></div>
         <div class="names"><h3>Congzhu LIU</h3><div class="person-name-zh">刘丛竹</div></div>
         <div class="person-role" data-en="Senior Researcher & PI" data-zh="高级研究员 · PI">Senior Researcher &amp; PI</div>
-        <div class="member-email"><a href="mailto:congzhu.liu@outlook.com">congzhu.liu@outlook.com</a></div>
-        <details>
-          <summary><span data-en="Research interests" data-zh="研究兴趣">Research interests</span></summary>
-          <p class="member-bio" data-en="My primary research interests span decision-making, metacognition, computational cognitive neuroscience, molecular and cellular neuroscience, and neuroaesthetics. I am particularly interested in the computational principles and neurobiological mechanisms underlying valuation, information seeking, and decision-making, as well as the cognitive and neural foundations of art perception and aesthetic experience. I also have a broad interest in art history and theory, seeking to understand human cognition and behavior through interdisciplinary perspectives." data-zh="我的主要研究兴趣涵盖决策、元认知、计算认知神经科学、分子与细胞神经科学，以及神经美学。我尤其关注价值评估、信息寻求与决策背后的计算原理和神经生物学机制，以及艺术感知和审美体验的认知与神经基础。我也广泛关注艺术史与艺术理论，希望通过跨学科视角理解人类认知与行为。">My primary research interests span decision-making, metacognition, computational cognitive neuroscience, molecular and cellular neuroscience, and neuroaesthetics. I am particularly interested in the computational principles and neurobiological mechanisms underlying valuation, information seeking, and decision-making, as well as the cognitive and neural foundations of art perception and aesthetic experience. I also have a broad interest in art history and theory, seeking to understand human cognition and behavior through interdisciplinary perspectives.</p>
-        </details>
+        <p class="topics" data-en="Decision-making, metacognition &amp; neuroaesthetics" data-zh="决策、元认知与神经美学">Decision-making, metacognition &amp; neuroaesthetics</p>
+        <div class="person-bottom">
+          <button class="profile-link" type="button" aria-haspopup="dialog"><span data-en="View profile" data-zh="个人简介">View profile</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="member-email"><a href="mailto:congzhu.liu@outlook.com">congzhu.liu@outlook.com</a></div>
+        </div>
+        <details class="fallback"><summary><span data-en="Research interests" data-zh="研究兴趣">Research interests</span></summary><p class="member-bio" data-en="My primary research interests span decision-making, metacognition, computational cognitive neuroscience, molecular and cellular neuroscience, and neuroaesthetics. I am particularly interested in the computational principles and neurobiological mechanisms underlying valuation, information seeking, and decision-making, as well as the cognitive and neural foundations of art perception and aesthetic experience. I also have a broad interest in art history and theory, seeking to understand human cognition and behavior through interdisciplinary perspectives." data-zh="我的主要研究兴趣涵盖决策、元认知、计算认知神经科学、分子与细胞神经科学，以及神经美学。我尤其关注价值评估、信息寻求与决策背后的计算原理和神经生物学机制，以及艺术感知和审美体验的认知与神经基础。我也广泛关注艺术史与艺术理论，希望通过跨学科视角理解人类认知与行为。">My primary research interests span decision-making, metacognition, computational cognitive neuroscience, molecular and cellular neuroscience, and neuroaesthetics. I am particularly interested in the computational principles and neurobiological mechanisms underlying valuation, information seeking, and decision-making, as well as the cognitive and neural foundations of art perception and aesthetic experience. I also have a broad interest in art history and theory, seeking to understand human cognition and behavior through interdisciplinary perspectives.</p></details>
       </article>
       <article class="person">
         <div class="portrait"><img src="assets/guanhengjie.jpg" alt="Hengjie GUAN — 关恒杰" loading="lazy"></div>
         <div class="names"><h3>Hengjie GUAN</h3><div class="person-name-zh">关恒杰</div></div>
         <div class="person-role" data-en="Senior Researcher & PI" data-zh="高级研究员 · PI">Senior Researcher &amp; PI</div>
-        <div class="member-email"><a href="mailto:guanhengjie99@gmail.com">guanhengjie99@gmail.com</a></div>
-        <details>
-          <summary><span data-en="Research interests" data-zh="研究兴趣">Research interests</span></summary>
-          <p class="member-bio" data-en="My research integrates social psychology and behavioral economics, with a strong emphasis on the computational modeling of behavior. I am particularly interested in uncovering the cognitive behavioral science and neural mechanisms underlying decision-making. Currently, my work explores diverse domains to understand the computational principles of how humans navigate social and economic environments. In addition to my empirical research, I hold a personal interest in musicology and am broadly interested in understanding human cognition through interdisciplinary perspectives." data-zh="我的研究融合社会心理学与行为经济学，重点关注行为的计算建模。我尤其感兴趣于揭示决策背后的认知行为科学与神经机制。目前，我的工作探索多个领域，以理解人类在社会与经济环境中进行导航和决策的计算原理。除了实证研究之外，我个人也对音乐学感兴趣，并广泛关注如何通过跨学科视角理解人类认知。">My research integrates social psychology and behavioral economics, with a strong emphasis on the computational modeling of behavior. I am particularly interested in uncovering the cognitive behavioral science and neural mechanisms underlying decision-making. Currently, my work explores diverse domains to understand the computational principles of how humans navigate social and economic environments. In addition to my empirical research, I hold a personal interest in musicology and am broadly interested in understanding human cognition through interdisciplinary perspectives.</p>
-        </details>
+        <p class="topics" data-en="Social psychology &amp; behavioral economics" data-zh="社会心理学与行为经济学">Social psychology &amp; behavioral economics</p>
+        <div class="person-bottom">
+          <button class="profile-link" type="button" aria-haspopup="dialog"><span data-en="View profile" data-zh="个人简介">View profile</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="member-email"><a href="mailto:guanhengjie99@gmail.com">guanhengjie99@gmail.com</a></div>
+        </div>
+        <details class="fallback"><summary><span data-en="Research interests" data-zh="研究兴趣">Research interests</span></summary><p class="member-bio" data-en="My research integrates social psychology and behavioral economics, with a strong emphasis on the computational modeling of behavior. I am particularly interested in uncovering the cognitive behavioral science and neural mechanisms underlying decision-making. Currently, my work explores diverse domains to understand the computational principles of how humans navigate social and economic environments. In addition to my empirical research, I hold a personal interest in musicology and am broadly interested in understanding human cognition through interdisciplinary perspectives." data-zh="我的研究融合社会心理学与行为经济学，重点关注行为的计算建模。我尤其感兴趣于揭示决策背后的认知行为科学与神经机制。目前，我的工作探索多个领域，以理解人类在社会与经济环境中进行导航和决策的计算原理。除了实证研究之外，我个人也对音乐学感兴趣，并广泛关注如何通过跨学科视角理解人类认知。">My research integrates social psychology and behavioral economics, with a strong emphasis on the computational modeling of behavior. I am particularly interested in uncovering the cognitive behavioral science and neural mechanisms underlying decision-making. Currently, my work explores diverse domains to understand the computational principles of how humans navigate social and economic environments. In addition to my empirical research, I hold a personal interest in musicology and am broadly interested in understanding human cognition through interdisciplinary perspectives.</p></details>
       </article>
       <article class="person">
         <div class="portrait"><img src="assets/zhangjiayu.jpg" alt="Jiayu ZHANG — 张佳羽" loading="lazy"></div>
         <div class="names"><h3>Jiayu ZHANG</h3><div class="person-name-zh">张佳羽</div></div>
         <div class="person-role" data-en="Senior Researcher & PI" data-zh="高级研究员 · PI">Senior Researcher &amp; PI</div>
-        <div class="member-email"><a href="mailto:zjiayu051211@gmail.com">zjiayu051211@gmail.com</a></div>
-        <details>
-          <summary><span data-en="Research interests" data-zh="研究兴趣">Research interests</span></summary>
-          <p class="member-bio" data-en="My primary research interests and content involve analyzing and computationally modeling large-scale human memory learning data to investigate the computational mechanisms of long-term memory in the human brain. Through big-data modeling, we explore in depth how long-term memory is stored and retrieved, and how it enters and influences working memory to help us complete cognitive or memory tasks. The ability to remember large-scale learning materials is a uniquely human cognitive behavior. We focus on this process, conducting diverse research on cognitive mechanisms and computational modeling." data-zh="我的主要研究兴趣是分析大规模人类记忆学习数据并建立计算模型，以探索人脑长时记忆的计算机制。通过大数据建模，我们研究长时记忆如何存储与提取，以及它如何进入并影响工作记忆，帮助人们完成认知或记忆任务。我们关注人类记忆大规模学习材料的过程，开展认知机制与计算建模研究。">My primary research interests and content involve analyzing and computationally modeling large-scale human memory learning data to investigate the computational mechanisms of long-term memory in the human brain. Through big-data modeling, we explore in depth how long-term memory is stored and retrieved, and how it enters and influences working memory to help us complete cognitive or memory tasks. The ability to remember large-scale learning materials is a uniquely human cognitive behavior. We focus on this process, conducting diverse research on cognitive mechanisms and computational modeling.</p>
-        </details>
+        <p class="topics" data-en="Human memory &amp; computational modeling" data-zh="人类记忆与计算建模">Human memory &amp; computational modeling</p>
+        <div class="person-bottom">
+          <button class="profile-link" type="button" aria-haspopup="dialog"><span data-en="View profile" data-zh="个人简介">View profile</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="member-email"><a href="mailto:zjiayu051211@gmail.com">zjiayu051211@gmail.com</a></div>
+        </div>
+        <details class="fallback"><summary><span data-en="Research interests" data-zh="研究兴趣">Research interests</span></summary><p class="member-bio" data-en="My primary research interests and content involve analyzing and computationally modeling large-scale human memory learning data to investigate the computational mechanisms of long-term memory in the human brain. Through big-data modeling, we explore in depth how long-term memory is stored and retrieved, and how it enters and influences working memory to help us complete cognitive or memory tasks. The ability to remember large-scale learning materials is a uniquely human cognitive behavior. We focus on this process, conducting diverse research on cognitive mechanisms and computational modeling." data-zh="我的主要研究兴趣是分析大规模人类记忆学习数据并建立计算模型，以探索人脑长时记忆的计算机制。通过大数据建模，我们研究长时记忆如何存储与提取，以及它如何进入并影响工作记忆，帮助人们完成认知或记忆任务。我们关注人类记忆大规模学习材料的过程，开展认知机制与计算建模研究。">My primary research interests and content involve analyzing and computationally modeling large-scale human memory learning data to investigate the computational mechanisms of long-term memory in the human brain. Through big-data modeling, we explore in depth how long-term memory is stored and retrieved, and how it enters and influences working memory to help us complete cognitive or memory tasks. The ability to remember large-scale learning materials is a uniquely human cognitive behavior. We focus on this process, conducting diverse research on cognitive mechanisms and computational modeling.</p></details>
       </article>
     </div>
+    <dialog id="profile" aria-labelledby="profile-title">
+      <div class="spread">
+        <div class="profile-image"></div>
+        <div class="reader">
+          <div class="reader-bar">
+            <button type="button" class="prev" aria-label="Previous"><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="count" id="position"></span>
+            <button type="button" class="next" aria-label="Next"><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <form method="dialog"><button class="close" autofocus aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M5 5L19 19M5 19L19 5"/></svg></button></form>
+          </div>
+          <div class="reader-body" aria-live="polite"></div>
+        </div>
+      </div>
+    </dialog>
   </section>
-  <section id="contact">
-    <div class="wrap">
-      <div class="label" data-en="Contact" data-zh="联系方式">Contact</div>
-      <h2 data-en="Get in touch" data-zh="联系我们">Get in touch</h2>
-      <p data-en="Have a research question or a collaboration in mind? Write to us." data-zh="欢迎来信交流研究问题，或探讨合作的可能。">Have a research question or a collaboration in mind? Write to us.</p>
-      <a class="email" href="mailto:peach_lab@yeah.net">peach_lab@yeah.net<svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <section id="contact" class="night">
+    <div class="wrap reach">
+      <div class="contact-copy">
+        <h2><span data-en="Get in " data-zh="联系">Get in </span><em><span data-en="touch." data-zh="我们">touch.</span></em></h2>
+        <p data-en="Have a research question or a collaboration in mind? Write to us." data-zh="欢迎来信交流研究问题，或探讨合作的可能。">Have a research question or a collaboration in mind? Write to us.</p>
+        <div class="mail-line">
+          <a class="email" href="mailto:peach_lab@yeah.net">peach_lab@yeah.net<svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button id="copy" type="button" hidden>
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h1"/></svg>
+            <span class="sr-only" data-en="Copy email" data-zh="复制邮箱">Copy email</span>
+          </button>
+          <span id="copied" role="status"></span>
+        </div>
+      </div>
+      <div class="imprint" aria-hidden="true"></div>
     </div>
   </section>
 </main>
-<footer>
+<footer class="night">
   <div class="wrap">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 42 44" aria-hidden="true">
+  <path fill="currentColor" d="M19.6 11.6Q20 1 36 1Q32 12 19.6 11.6Z"/>
+  <path fill="#fa6036" d="M21 14C7 7-2 20 4.6 31.5Q9 39 20.8 43C45 35 42.5 9.6 25.2 13.1C20 14.4 16.7 22 19.3 33C15 26 15.9 18.5 21 14Z"/>
+</svg>PEACH Lab</a>
     <span>© 2026 PEACH Lab</span>
-    <a href="#top"><span data-en="Back to top" data-zh="回到顶部">Back to top</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="#top" class="back"><span data-en="Back to top" data-zh="回到顶部">Back to top</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </footer>
 <script>
@@ -460,45 +621,6 @@ language.addEventListener('click', () => {
 })
 try { if (localStorage.getItem('peach.language') === 'zh') translate('zh') } catch {}
 
-// The same points form a sensory field, two alternatives, then one selected path.
-const diagram = $('#diagram')
-const nodes = Array.from({length:420}, (_,i) => {
-  const c = document.createElementNS('http://www.w3.org/2000/svg','circle')
-  c.setAttribute('r', i%7 ? 2.35 : 3.2)
-  diagram.append(c)
-  return c
-})
-function arrange(stage) {
-  nodes.forEach((c,i) => {
-    const side = i%2 ? 1 : -1
-    const angle = i*2.399963, radius = Math.sqrt(i/nodes.length)
-    let x, y, orange
-    if(stage === 1) {
-      x = 220+side*96+radius*89*Math.cos(angle)
-      y = 165+radius*89*Math.sin(angle)
-      orange = side===1
-    } else if(stage === 2) {
-      const f = i/nodes.length
-      x = 42+f*348
-      y = 165+Math.sin(6.28*f)*52+Math.sin(angle)*120*(1-f)**1.6
-      orange = f>.43
-    } else {
-      x = 220+radius*149*Math.cos(angle)
-      y = 165+radius*149*Math.sin(angle)
-      orange = i%3===0
-    }
-    c.style.transform = 'translate('+x+'px,'+y+'px)'
-    c.style.fill = orange ? '#ed5627' : '#3b3931'
-  })
-}
-const steps = [...document.querySelectorAll('.steps details')]
-steps.forEach((item,i) => item.addEventListener('toggle', () => {
-  if (item.open) {
-    steps.forEach(other => { if (other !== item) other.open=false })
-    arrange(i)
-  } else if (!steps.some(d => d.open)) arrange(0)
-}))
-arrange(0)
 
 // Store the actual depth of each sample. The renderer projects from 3D on every frame.
 function seedCloud(stride) {
@@ -829,6 +951,427 @@ function animatePeach(){
   sync()
 }
 animatePeach()
+
+// Generative plates for the research areas. Draw the dense linework once per selection.
+function researchPlate(c, mode){
+  const {PI,sin,cos,sqrt,pow}=Math, tau=PI*2
+  let seed=493
+  const random=()=> (seed=seed*16807%2147483647)/2147483647
+  const dot=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
+  const ring=(r,color,w=1)=>{
+    c.beginPath();c.arc(0,0,r,0,tau);c.strokeStyle=color;c.lineWidth=w;c.stroke()
+  }
+  c.save()
+  c.translate(360,320)
+  c.globalCompositeOperation='lighter'
+  if(mode===0){
+    // Radial fibres, broken into irregular concentric layers.
+    for(let i=0;i<2250;i++){
+      const a=i*tau/2250, phase=tau*random(), seedR=random()
+      const inner=70+6*sin(9*a)+12*random(), outer=213+46*random()+7*sin(a*10)
+      const start=random()>.3 ? 0 : .65*random()
+      const end=random()>.36 ? 1 : start+(1-start)*random()
+      const warm=random()<.74
+      c.strokeStyle=warm?'rgba(240,79,29,'+(.065+.26*seedR)+')':'rgba(255,209,155,'+(.042+.2*seedR)+')'
+      c.lineWidth=.32+random()*.99
+      c.beginPath()
+      for(let k=0;k<=50;k++){
+        const f=start+(end-start)*k/50
+        const r=inner+(outer-inner)*f+2*sin(f*14+phase)
+        const theta=a+.12*f+.04*sin(a*7+f*7)+.013*sin(23*a-10*f)+.025*sin(f*9+phase)+.012*sin(f*24+phase)
+        const x=r*cos(theta),y=r*sin(theta)
+        if(k===0)c.moveTo(x,y)
+        else c.lineTo(x,y)
+        if(k%8===0 && random()<.36){
+          c.fillStyle='rgba(255,151,88,.53)'
+          c.fillRect(x,y,1.25,1.25)
+        }
+      }
+      c.stroke()
+    }
+    for(let i=0;i<17500;i++){
+      const a=tau*random(), out=random()<.46
+      const r=out ? 219+69*random()**2+7*cos(a*10) : 83+random()**1.6*99+4*sin(a*9)
+      dot(r*cos(a),r*sin(a),.16+random()**4*1.28,out?'#fb77394a':'#fa823450')
+    }
+    for(let k=0;k<48;k++){
+      c.beginPath()
+      for(let i=0;i<=360;i++){
+        const a=tau*i/360,r=117+.9*k+10*sin(8*a+k*.036)+4*sin(a*20)+2*cos(a*43)
+        c.lineTo(r*cos(a),r*sin(a))
+      }
+      c.lineWidth=.48;c.strokeStyle='#f5683519';c.stroke()
+    }
+    ring(68,'#ffc39588',.8)
+  } else if(mode===1){
+    // A trefoil with a twisting family of parallel trajectories.
+    for(let i=0;i<=142;i++){
+      c.beginPath()
+      const phase=tau*i/143
+      for(let j=0;j<=560;j++){
+        const t=tau*j/560
+        const r=71+22*cos(phase+t*3)+10*sin(t*7+phase)
+        const x=(sin(t)+2*sin(2*t))*r,y=(cos(t)-2*cos(2*t))*r
+        const z=-72*sin(3*t)+70*sin(phase+3*t)
+        const u=x*.94+.33*z,v=y*.92+.26*z+2
+        c.lineTo(u,v)
+        if(j%8===0){
+          c.fillStyle='#ffb47561'
+          c.fillRect(u,v,1.35,1.35)
+        }
+      }
+      c.lineWidth=i%8===0 ? 1.36 : .67
+      c.strokeStyle=i%8===0 ? '#ffc296ac' : '#ff662d50'
+      c.stroke()
+    }
+  } else {
+    // Three populations joined by long-range connections.
+    const nodes=[]
+    for(let i=0;i<3;i++){
+      const a=tau*i/3-1.35
+      for(let j=0;j<220;j++){
+        const f=random()**.79,r=123*f,b=tau*random()
+        nodes.push([154*cos(a)+r*cos(b),149*sin(a)+r*sin(b),f])
+      }
+    }
+    for(let i=0;i<nodes.length;i++){
+      const [x,y,f]=nodes[i]
+      for(let j=0;j<6;j++){
+        const [u,v]=nodes[Math.floor(random()*nodes.length)]
+        const d=Math.hypot(u-x,v-y)
+        if(d>170 && random()>.19)continue
+        c.beginPath();c.moveTo(x,y)
+        c.quadraticCurveTo((x+u)*.5+(v-y)*.32,(y+v)*.5+(x-u)*.32,u,v)
+        c.strokeStyle=d>170 ? '#ff803029' : '#ff663864';c.lineWidth=d>170 ? .56 : .76;c.stroke()
+      }
+      const r=1+random()**5*4
+      dot(x,y,r,f<.76?'#fa713eab':'#fabc8b9a')
+      if(r>3)dot(x,y,r*2.25,'#f9662123')
+    }
+  }
+  c.restore()
+}
+
+// A continuous stream splits around two possible outcomes and comes together at one.
+function decisionPath(c,t,focus,choice){
+  const {PI,sin,cos,exp}=Math
+  const tau=2*PI
+  c.clearRect(0,0,1200,294)
+  const ribbon=(x,i,side)=>{
+    const f=x/1200, v=i/35-.5
+    const noise=exp(-f*7),fork=exp(-(((f-.526)*6.1)**2))
+    const tail=Math.min(1,Math.max(0,(1134-x)/240))
+    const base=147+18*sin(10*f+t*.37)*tail
+    return base+tail*(noise*(99*sin(14*f+4*i+t*.49)+51*cos(31*f+i+t*.45))+
+        side*fork*(75+31*v)+v*(47+20*cos(12*f+t*.6))+9*sin(26*f+v*3+t*.74))
+  }
+  for(const side of [-1,1]){
+    for(let i=0;i<36;i++){
+      c.globalAlpha=1
+      const grad=c.createLinearGradient(0,0,1140,0)
+      grad.addColorStop(0,'#9d877000')
+      grad.addColorStop(.23,side===choice?'#3b353358':'#ef582378')
+      grad.addColorStop(.58,side===choice?'#3b353358':'#ee56248e')
+      grad.addColorStop(.86,side===choice?'#3b353300':'#eb522486')
+      grad.addColorStop(1,side===choice?'#3b353300':'#ff6d30bc')
+      c.strokeStyle=grad;c.lineWidth=.95
+      c.beginPath()
+      for(let x=0;x<1135;x+=6)c.lineTo(x,ribbon(x,i,side))
+      c.stroke()
+      for(let j=0;j<6;j++){
+        const f=(i*.618+j/6+t*(.045+.004*(i%8)))%1
+        const x=f*1134,y=ribbon(x,i,side)
+        c.globalAlpha=Math.min(1,x/45)*(side===choice ? Math.min(1,Math.max(0,(990-x)/220)) : 1)
+        c.fillStyle=side===choice?'#484238':'#ec5825'
+        c.beginPath();c.arc(x,y,j%3 ? 1.24 : 2.65,0,tau);c.fill()
+      }
+    }
+  }
+  c.globalAlpha=1
+  for(const r of [7,15,29]){
+    c.strokeStyle='#df5028';c.fillStyle='#df5028';c.lineWidth=1
+    c.beginPath();c.arc(1134,147,r===29?r+5*sin(t*2):r,0,tau)
+    if(r===7)c.fill();else {c.globalAlpha=r===29 ? .43 : 1;c.stroke()}
+  }
+  c.globalAlpha=1
+  if(focus>=0){
+    const x=[198,620,983][focus]
+    c.beginPath();c.moveTo(x,12);c.lineTo(x,282)
+    c.strokeStyle='#b8472480';c.setLineDash([2,5]);c.stroke();c.setLineDash([])
+    for(const side of [-1,1]){
+      if(side===choice && focus===2)continue
+      c.beginPath();c.arc(x,ribbon(x,16,side),6,0,tau)
+      c.fillStyle=side===choice?'#28251e':'#ef5926';c.fill();c.strokeStyle='#faf9f5';c.lineWidth=2;c.stroke()
+    }
+  }
+}
+// Research index, illustrated example, and the colophon.
+function setupSections(){
+  const all=s=>[...document.querySelectorAll(s)]
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const subjects=all('.subject-switch'),questions=all('.question'),captions=all('.instrument figcaption span')
+  const art=$('#plate-art'),ink=art.getContext('2d')
+  const scope=$('.plate-view')
+  let selected=-1,artMotion=null
+  const signal=$('#signal').getContext('2d')
+  let pulseFrame=0
+  function illuminate(i){
+    cancelAnimationFrame(pulseFrame)
+    if(!signal)return
+    const c=signal
+    c.setTransform(1.5,0,0,1.5,540,480)
+    c.clearRect(-360,-320,720,640)
+    if(reduced.matches || document.hidden || $('#pause-motion').getAttribute('aria-pressed')==='true')return
+    const start=performance.now(),pi=Math.PI,{cos,sin}=Math
+    function pulse(now){
+      const f=Math.min(1,(now-start)/4250)
+      c.clearRect(-360,-320,720,640)
+      if(f>=1 || reduced.matches || document.hidden)return
+      c.globalAlpha=sin(pi*f)
+      c.globalCompositeOperation='lighter'
+      for(let j=0;j<160;j++){
+        const a=j*2.39996
+        const p=(f*1.65+(j*.61803))%1
+        let x,y
+        if(i===0){
+          const r=73+188*p
+          x=r*cos(a+.12*p);y=r*sin(a+.12*p)
+        } else if(i===1){
+          const t=p*2*pi
+          const r=71+22*cos(a+t*3)+10*sin(t*7+a)
+          const z=-72*sin(3*t)+70*sin(a+3*t)
+          x=(sin(t)+2*sin(2*t))*r*.94+.33*z
+          y=(cos(t)-2*cos(2*t))*r*.92+.26*z+2
+        } else {
+          const b=(j%3)*pi*2/3-1.35,d=b+2*pi/3
+          x=154*(cos(b)*(1-p)+cos(d)*p)+59*cos(a)+sin(p*pi)*65*cos(d+.7)
+          y=149*(sin(b)*(1-p)+sin(d)*p)+59*sin(a)+sin(p*pi)*65*sin(d+.7)
+        }
+        for(let k=0;k<2;k++){
+          c.beginPath()
+          c.arc(x,y,(k===0 ? 5 : 1.7)*sin(pi*p),0,pi*2)
+          c.fillStyle=k===0 ? '#ff691c20' : '#ffd49fcc'
+          c.fill()
+        }
+      }
+      pulseFrame=requestAnimationFrame(pulse)
+    }
+    pulseFrame=requestAnimationFrame(pulse)
+  }
+  function displayStudy(i){
+    if(selected===i){illuminate(i);return}
+    selected=i
+    subjects.forEach((b,n)=>{
+      b.setAttribute('aria-expanded',String(i===n))
+      questions[n].setAttribute('aria-hidden',String(i!==n))
+      captions[n].hidden=i!==n
+    })
+    if(!ink)return
+    ink.setTransform(1.75,0,0,1.75,0,0)
+    ink.clearRect(0,0,720,640)
+    researchPlate(ink,i)
+    illuminate(i)
+    art.classList.remove('art-arrive')
+    void art.offsetWidth
+    art.classList.add('art-arrive')
+    if(artMotion)artMotion.cancel()
+    if(!reduced.matches && scope.animate){
+      artMotion=scope.querySelector('.ticks').animate(
+        [{opacity:.25,transform:'scale(.9)'},{opacity:1,transform:'scale(1)'}],
+        {duration:920,easing:'ease-out'})
+    }
+  }
+  subjects.forEach((b,i)=>{
+    b.addEventListener('click',()=>{
+      displayStudy(i)
+      if (innerWidth<=760 && scope.getBoundingClientRect().bottom<150){
+        scope.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
+      }
+    })
+    b.addEventListener('keydown',e=>{
+      if(!['ArrowDown','ArrowUp'].includes(e.key))return
+      e.preventDefault()
+      const next=(i+(e.key==='ArrowDown'?1:2))%3
+      subjects[next].focus()
+      displayStudy(next)
+    })
+  })
+  scope.addEventListener('pointerenter',()=>{if(selected>=0)illuminate(selected)})
+  function tilt(e){
+    if(reduced.matches || e.pointerType==='touch')return
+    const b=scope.getBoundingClientRect()
+    scope.style.setProperty('--rx', (0.5-(e.clientY-b.top)/b.height)*27+'deg')
+    scope.style.setProperty('--ry', ((e.clientX-b.left)/b.width-.5)*34+'deg')
+  }
+  scope.addEventListener('pointermove',tilt)
+  scope.addEventListener('pointerleave',()=>{
+    scope.style.removeProperty('--rx')
+    scope.style.removeProperty('--ry')
+  })
+  // The path follows the selected route. Nothing is saved or sent.
+  const stream=$('#stream'),ctx=stream.getContext('2d')
+  const routes=all('.routes button'),endings=all('.stages [aria-live] p')
+  let focus=-1,choice=1,elapsed=0,last=0,frame=0,active=false,until=0
+  function illustrate(){
+    if(!ctx)return
+    ctx.setTransform(stream.width/1200,0,0,stream.height/294,0,0)
+    decisionPath(ctx,elapsed,focus,choice)
+  }
+  function flow(now){
+    if(!last || now-last>39){
+      if(last)elapsed+=Math.min(.1,(now-last)/1000)
+      last=now
+      illustrate()
+    }
+    if(now<until)frame=requestAnimationFrame(flow)
+  }
+  function updateFlow(){
+    cancelAnimationFrame(frame)
+    last=0
+    until=performance.now()+4800
+    if(!active || document.hidden || $('#profile').open)return
+    illustrate()
+    if(!reduced.matches && $('#pause-motion').getAttribute('aria-pressed')!=='true')frame=requestAnimationFrame(flow)
+  }
+  routes.forEach((button,i)=>button.addEventListener('click',()=>{
+    choice=i===0 ? 1 : -1
+    updateFlow()
+    routes.forEach((b,n)=>{
+      b.setAttribute('aria-pressed',String(n===i))
+      endings[n].hidden=n!==i
+    })
+    if(!reduced.matches && stream.animate){
+      stream.animate([{opacity:.45,clipPath:'inset(0 62% 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],
+        {duration:590,easing:'cubic-bezier(.21,.7,.2,1)'})
+    }
+    illustrate()
+  }))
+  all('.stages article').forEach((section,i)=>{
+    section.addEventListener('pointerenter',()=>{focus=i;updateFlow()})
+    section.addEventListener('pointerleave',()=>{focus=-1;illustrate()})
+  })
+  $('#pause-motion').addEventListener('click',updateFlow)
+  document.addEventListener('visibilitychange',updateFlow)
+  reduced.addEventListener('change',updateFlow)
+  const imprint=$('.imprint')
+  // Nested contours trace the peach one last time in the footer.
+  const contours=[]
+  for(let i=0;i<75;i++){
+    const f=i/75,l=100+255*f,r=600-244*f,base=588-375*f
+    const top=158+58*f
+    const d='M 342 '+(top+24)+' C '+(l+58)+' '+(top-108)+' '+(l-83)+' '+(top+62)+' '+l+' '+(base-147*(1-f))+
+      ' Q '+(l+21)+' '+(base-51*(1-f))+' 343 '+base+' Q '+(r-23)+' '+(base-63*(1-f))+' '+r+' '+(base-156*(1-f))+
+      ' C '+(r+102)+' '+(top+42)+' '+(r-41)+' '+(top-90)+' 342 '+(top+24)+' Z'
+    contours.push('<path d="'+d+'" transform="rotate('+(-9+f*57)+' 345 332)"/>')
+  }
+  for(let i=0;i<20;i++){
+    const f=i/20
+    contours.push('<path d="M319 147 Q'+(347+120*f)+' '+(-9+190*f)+' 509 38 Q411 '+(165-97*f)+' 319 147Z"/>')
+  }
+  imprint.innerHTML='<svg viewBox="0 0 700 650" fill="none" stroke="url(#copper)" stroke-width="1.3"><defs><linearGradient id="copper" x2=".9" y2="1"><stop stop-color="#ffd3a0"/><stop offset=".42" stop-color="#ff8751"/><stop offset="1" stop-color="#c13514"/></linearGradient></defs>'+contours.join('')+'</svg>'
+  function contactMotion(){
+    if(reduced.matches || !imprint.animate)return
+    imprint.querySelector('svg').animate([{transform:'rotate(-16deg) scale(.86)',opacity:0},{transform:'none',opacity:1}],{duration:1400,easing:'cubic-bezier(.2,.74,.25,1)'})
+  }
+  if ('IntersectionObserver' in window){
+    const scenes=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.target===stream){
+        active=entry.isIntersecting
+        updateFlow()
+      } else if(entry.isIntersecting){
+        if(entry.target===scope && selected<0)displayStudy(0)
+        if(entry.target===imprint)contactMotion()
+        scenes.unobserve(entry.target)
+      }
+    }),{rootMargin:'48px 0px'})
+    for(const el of [scope,stream,imprint])scenes.observe(el)
+    if(!reduced.matches){
+      const reveal=new IntersectionObserver(entries=>{
+        entries.forEach(({target,isIntersecting})=>{
+          if(!isIntersecting)return
+          target.classList.add('arrived')
+          target.classList.remove('entering')
+          reveal.unobserve(target)
+        })
+      },{threshold:.05})
+      for(const selector of ['.study-heading','.stages article','.person','.contact-copy']){
+        all(selector).forEach((el,i)=>{
+          if(el.getBoundingClientRect().top<innerHeight)return
+          el.style.setProperty('--lag',(i*.085)+'s')
+          el.classList.add('entering')
+          el.addEventListener('focusin',()=>el.classList.remove('entering'))
+          reveal.observe(el)
+        })
+      }
+    }
+  } else {
+    displayStudy(0)
+    active=true
+    updateFlow()
+  }
+  // Native dialog supplies keyboard focus containment, Escape and focus restoration.
+  const modal=$('#profile'),people=all('.person')
+  if(typeof modal.showModal==='function'){
+    let current=0
+    const body=modal.querySelector('.reader-body'),photo=modal.querySelector('.profile-image')
+    function read(index){
+      current=(index+people.length)%people.length
+      const person=people[current]
+      const clone=selector=>person.querySelector(selector).cloneNode(true)
+      photo.replaceChildren(clone('.portrait'))
+      photo.querySelector('img').loading='eager'
+      body.replaceChildren(...['.names','.person-role','.member-bio','.member-email'].map(clone))
+      body.querySelector('h3').id='profile-title'
+      $('#position').textContent='0'+(current+1)+' / 0'+people.length
+      modal.scrollTop=0
+      if(!reduced.matches && modal.open && body.animate){
+        for(const node of [photo,body])node.animate([{opacity:.2},{opacity:1}],{duration:350})
+      }
+    }
+    people.forEach((p,i)=>{
+      const btn=p.querySelector('.profile-link')
+      p.querySelector('h3').id='member-'+i
+      btn.setAttribute('aria-describedby','member-'+i)
+      btn.addEventListener('click',()=>{
+        const zh=document.documentElement.lang==='zh-Hans'
+        $('.prev').setAttribute('aria-label',zh?'上一位':'Previous member')
+        $('.next').setAttribute('aria-label',zh?'下一位':'Next member')
+        $('.close').setAttribute('aria-label',zh?'关闭':'Close')
+        read(i)
+        modal.showModal()
+        updateFlow()
+      })
+    })
+    $('.prev').addEventListener('click',()=>read(current-1))
+    $('.next').addEventListener('click',()=>read(current+1))
+    modal.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault()
+        read(current+(e.key==='ArrowRight'?1:-1))
+      }
+    })
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
+    modal.addEventListener('close',updateFlow)
+    document.documentElement.classList.add('js-profiles')
+  }
+  const copy=$('#copy')
+  if (navigator.clipboard?.writeText){
+    copy.hidden=false
+    let statusTimer
+    copy.addEventListener('click',async()=>{
+      const zh=document.documentElement.lang==='zh-Hans'
+      try {
+        await navigator.clipboard.writeText($('.email').textContent.trim())
+        $('#copied').textContent=zh?'邮箱已复制':'Email copied'
+      } catch {
+        $('#copied').textContent=zh?'请选中邮箱手动复制':'Select the email address to copy it.'
+      }
+      clearTimeout(statusTimer)
+      statusTimer=setTimeout(()=>{$('#copied').textContent=''},2300)
+    })
+  }
+}
+setupSections()
 </script>
 </body>
 </html>
